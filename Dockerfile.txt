@@ -1,17 +1,21 @@
-# Utilise une image officielle Python
-FROM python:3.11-slim
+# Utilisez une image de base Python officielle
+FROM python:3.9-slim-buster
 
-# Crée le dossier de l'app
+# Définissez le répertoire de travail dans le conteneur
 WORKDIR /app
 
-# Copie les fichiers
-COPY . .
-
-# Installe les dépendances
+# Copiez le fichier de dépendances et installez-les
+COPY requirements.txt requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Expose le port
+# Copiez le reste de votre code source
+COPY . .
+
+# Exposez le port sur lequel votre application écoute (Cloud Run utilise 8080 par défaut)
+ENV PORT 8080
 EXPOSE 8080
 
-# Lance l'app Flask
-CMD ["gunicorn", "app:app", "--bind", "0.0.0.0:8080"]
+# Commande pour exécuter votre application (remplacez 'main:app' par le chemin vers votre application)
+# Si vous utilisez Flask, ce serait 'flask run --host=0.0.0.0 --port=$PORT'
+# Si vous utilisez Gunicorn, ce serait 'gunicorn --bind :$PORT app:app'
+CMD ["gunicorn", "--bind", "0.0.0.0:8080", "main:app"]

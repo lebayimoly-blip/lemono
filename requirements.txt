@@ -6,3 +6,5 @@ gunicorn
 Jinja2
 flask_sqlalchemy
 psycopg2-binary
+google-cloud-storage # Pour Cloud Storage
+google-cloud-secret-manager # Pour Secret Manager

@@ -1,52 +1,33 @@
 steps:
   # Étape 1: Construire l'image Docker de votre application
   - name: 'gcr.io/cloud-builders/docker'
-    args: ['build', '-t', 'gcr.io/${PROJECT_ID}/python-github-app:latest', '.']
+    args: ['build', '-t', 'gcr.io/${PROJECT_ID}/simple-python-app:latest', '.']
 
   # Étape 2: Pousser l'image vers Artifact Registry
   - name: 'gcr.io/cloud-builders/docker'
-    args: ['push', 'gcr.io/${PROJECT_ID}/python-github-app:latest']
+    args: ['push', 'gcr.io/${PROJECT_ID}/simple-python-app:latest']
 
-  # Étape 3: Déployer l'image sur le service Cloud Run de la région US (us-central1)
+  # Étape 3: Déployer l'image sur le service Cloud Run (us-central1)
   - name: 'gcr.io/cloud-builders/gcloud'
     args:
       - 'run'
       - 'deploy'
-      - 'python-github-app-us' # Nom du service Cloud Run pour la région US
+      - 'simple-python-app' # Nom du service Cloud Run
       - '--image'
-      - 'gcr.io/${PROJECT_ID}/python-github-app:latest'
+      - 'gcr.io/${PROJECT_ID}/simple-python-app:latest'
       - '--region'
-      - 'us-central1'
+      - 'us-central1' # Région de déploiement
       - '--platform'
       - 'managed'
       - '--allow-unauthenticated' # Permet l'accès public. À ajuster si votre app est privée.
-      # Configuration des variables d'environnement pour le service US
-      - '--set-env-vars=GCP_PROJECT_ID=${PROJECT_ID},GCP_REGION=us-central1,DB_USER=postgres,DB_NAME=postgres,DB_HOST=10.25.176.3'
-      # Configuration du connecteur VPC Serverless pour le service US
-      - '--vpc-connector=projects/${PROJECT_ID}/locations/us-central1/connectors/python-github-app-vpc-connector-us'
-      - '--vpc-egress=all' # Acheminer tout le trafic sortant via le connecteur VPC
-    id: Deploy_to_Cloud_Run_US
+      # --- VARIABLES D'ENVIRONNEMENT ET CONNECTEUR VPC (À REMPLIR APRÈS CRÉATION) ---
+      # Ces valeurs seront remplies après avoir créé la DB et le connecteur VPC.
+      # Pour l'instant, vous pouvez les laisser commentées ou avec des placeholders.
+      # - '--set-env-vars=GCP_PROJECT_ID=${PROJECT_ID},GCP_REGION=us-central1,DB_USER=YOUR_DB_USER,DB_NAME=YOUR_DB_NAME,DB_HOST=YOUR_DB_PRIVATE_IP'
+      # - '--vpc-connector=projects/${PROJECT_ID}/locations/us-central1/connectors/YOUR_VPC_CONNECTOR_NAME'
+      # - '--vpc-egress=all'
+      # --- FIN DES PLACEHOLDERS ---
+    id: Deploy_to_Cloud_Run
 
-  # Étape 4: Déployer l'image sur le service Cloud Run de la région EU (europe-west1)
-  - name: 'gcr.io/cloud-builders/gcloud'
-    args:
-      - 'run'
-      - 'deploy'
-      - 'python-github-app-eu' # Nom du service Cloud Run pour la région EU
-      - '--image'
-      - 'gcr.io/${PROJECT_ID}/python-github-app:latest'
-      - '--region'
-      - 'europe-west1'
-      - '--platform'
-      - 'managed'
-      - '--allow-unauthenticated' # Permet l'accès public. À ajuster si votre app est privée.
-      # Configuration des variables d'environnement pour le service EU
-      - '--set-env-vars=GCP_PROJECT_ID=${PROJECT_ID},GCP_REGION=europe-west1,DB_USER=postgres,DB_NAME=postgres,DB_HOST=10.25.177.7'
-      # Configuration du connecteur VPC Serverless pour le service EU
-      - '--vpc-connector=projects/${PROJECT_ID}/locations/europe-west1/connectors/python-github-app-vpc-connector-eu'
-      - '--vpc-egress=all' # Acheminer tout le trafic sortant via le connecteur VPC
-    id: Deploy_to_Cloud_Run_EU
-
-# Les images produites par ce build
 images:
-  - 'gcr.io/${PROJECT_ID}/python-github-app:latest'
+  - 'gcr.io/${PROJECT_ID}/simple-python-app:latest'

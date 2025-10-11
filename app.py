@@ -425,6 +425,31 @@ def reset_lebayi():
     else:
         return "❌ Utilisateur introuvable"
 
+from flask import Flask
+from db import get_db_connection  # ✅ import depuis db.py
+import os
+
+app = Flask(__name__)
+
+@app.route('/')
+def index():
+    conn = get_db_connection()
+    if conn:
+        try:
+            cursor = conn.cursor()
+            cursor.execute("SELECT version();")
+            db_version = cursor.fetchone()[0]
+            cursor.close()
+            return f"Hello from multi-region app! Connected to PostgreSQL version: {db_version} in region {os.environ.get('GCP_REGION')}"
+        except Exception as e:
+            return f"Error querying database: {e}"
+        finally:
+            conn.close()
+    else:
+        return "Error: Could not connect to database."
+
+if __name__ == '__main__':
+    app.run(debug=True, host='0.0.0.0', port=int(os.environ.get('PORT', 8080)))
 
 # 🚀 Lancement de l'app
 if __name__ == '__main__':
