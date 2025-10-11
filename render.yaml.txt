@@ -2,10 +2,15 @@ services:
   - type: web
     name: vehicle-app
     env: python
-    buildCommand: ""
-    startCommand: gunicorn app:app
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn app:app"
+    pythonVersion: 3.11
     envVars:
       - key: FLASK_ENV
         value: production
+      - key: SECRET_KEY
+        value: ton_secret_key
+      - key: DATABASE_URL
+        value: sqlite:///app.db
 
 
