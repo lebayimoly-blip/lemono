@@ -12,7 +12,7 @@ app = Flask(__name__)
 app.secret_key = 'ton_secret_key'  # Remplace par une vraie clé secrète
 
 # Configuration de SQLAlchemy (PostgreSQL via Render ou SQLite local)
-app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('DATABASE_URL', 'sqlite:///app.db')
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///app.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 # Initialisation de SQLAlchemy
