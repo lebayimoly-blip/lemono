@@ -1,0 +1,17 @@
+# Utilise une image officielle Python
+FROM python:3.11-slim
+
+# Crée le dossier de l'app
+WORKDIR /app
+
+# Copie les fichiers
+COPY . .
+
+# Installe les dépendances
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Expose le port
+EXPOSE 8080
+
+# Lance l'app Flask
+CMD ["gunicorn", "app:app", "--bind", "0.0.0.0:8080"]
