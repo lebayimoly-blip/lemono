@@ -19,15 +19,16 @@ steps:
       - 'us-central1' # Région de déploiement
       - '--platform'
       - 'managed'
-      - '--allow-unauthenticated' # Permet l'accès public. À ajuster si votre app est privée.
-      # --- VARIABLES D'ENVIRONNEMENT ET CONNECTEUR VPC (À REMPLIR APRÈS CRÉATION) ---
-      # Ces valeurs seront remplies après avoir créé la DB et le connecteur VPC.
-      # Pour l'instant, vous pouvez les laisser commentées ou avec des placeholders.
-      # - '--set-env-vars=GCP_PROJECT_ID=${PROJECT_ID},GCP_REGION=us-central1,DB_USER=YOUR_DB_USER,DB_NAME=YOUR_DB_NAME,DB_HOST=YOUR_DB_PRIVATE_IP'
-      # - '--vpc-connector=projects/${PROJECT_ID}/locations/us-central1/connectors/YOUR_VPC_CONNECTOR_NAME'
-      # - '--vpc-egress=all'
-      # --- FIN DES PLACEHOLDERS ---
+      - '--allow-unauthenticated' # Permet l'accès public.
+      - '--set-env-vars=GCP_PROJECT_ID=${PROJECT_ID},GCP_REGION=us-central1,DB_USER=postgres,DB_NAME=postgres,DB_HOST=10.25.176.3'
+      - '--vpc-connector=projects/${PROJECT_ID}/locations/us-central1/connectors/simple-python-app-vpc-connector'
+      - '--vpc-egress=all'
     id: Deploy_to_Cloud_Run
 
 images:
   - 'gcr.io/${PROJECT_ID}/simple-python-app:latest'
+
+# --- NOUVEAU BLOC À AJOUTER ---
+options:
+  logging: CLOUD_LOGGING_ONLY
+# --- FIN DU NOUVEAU BLOC ---
