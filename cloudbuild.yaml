@@ -1,7 +1,8 @@
 steps:
   # Étape 1: Construire l'image Docker de votre application
+  # Nous ajoutons l'option '-f Dockerfile.txt' pour spécifier le nom du fichier.
   - name: 'gcr.io/cloud-builders/docker'
-    args: ['build', '-t', 'gcr.io/${PROJECT_ID}/simple-python-app:latest', '.']
+    args: ['build', '-t', 'gcr.io/${PROJECT_ID}/simple-python-app:latest', '-f', 'Dockerfile.txt', '.']
 
   # Étape 2: Pousser l'image vers Artifact Registry
   - name: 'gcr.io/cloud-builders/docker'
@@ -22,13 +23,11 @@ steps:
       - '--allow-unauthenticated' # Permet l'accès public.
       - '--set-env-vars=GCP_PROJECT_ID=${PROJECT_ID},GCP_REGION=us-central1,DB_USER=postgres,DB_NAME=postgres,DB_HOST=10.25.176.3'
       - '--vpc-connector=projects/${PROJECT_ID}/locations/us-central1/connectors/simple-python-app-vpc-connector'
-      - '--vpc-egress=all'
+      - '--vpc-egress=all' # Acheminer tout le trafic sortant via le connecteur VPC
     id: Deploy_to_Cloud_Run
 
 images:
   - 'gcr.io/${PROJECT_ID}/simple-python-app:latest'
 
-# --- NOUVEAU BLOC À AJOUTER ---
 options:
   logging: CLOUD_LOGGING_ONLY
-# --- FIN DU NOUVEAU BLOC ---
