@@ -4,7 +4,7 @@ from extensions import db
 from models import User, Vehicle, Incident
 from werkzeug.utils import secure_filename
 import pandas as pd
-import os
+import os 
 from datetime import datetime
 
 # Initialisation de l'application Flask
@@ -431,6 +431,14 @@ from db import get_db_connection  # Assure-toi que db.py est bien présent
 
 app = Flask(__name__)
 
+@app.route("/db-test")
+def db_test():
+    conn = get_db_connection()
+    if conn:
+        return "✅ Connexion réussie à la base PostgreSQL"
+    else:
+        return "❌ Connexion échouée — vérifie les variables d'environnement"
+
 @app.route('/')
 def index():
     conn = get_db_connection()
@@ -470,6 +478,16 @@ else:
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 db = SQLAlchemy(app)
 
+from flask import Flask
+from db import get_db_connection  # Assure-toi que cette fonction est bien importée
+
+@app.route("/db-test")
+def db_test():
+    conn = get_db_connection()
+    if conn:
+        return "✅ Connexion réussie à la base PostgreSQL"
+    else:
+        return "❌ Connexion échouée — vérifie les variables d'environnement"
 
 if __name__ == '__main__':
     print("🚀 Application Flask en cours de démarrage...")
