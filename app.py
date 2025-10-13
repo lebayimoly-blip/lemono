@@ -448,6 +448,29 @@ def index():
     else:
         return "Error: Could not connect to database."
 
+import os
+from flask import Flask
+from flask_sqlalchemy import SQLAlchemy
+
+app = Flask(__name__)
+
+# Récupère l'URL de la base depuis les variables d'environnement
+raw_uri = os.getenv("DATABASE_URL")
+
+if raw_uri:
+    # Render fournit postgres:// mais pg8000 attend postgresql+pg8000://
+    if raw_uri.startswith("postgres://"):
+        raw_uri = raw_uri.replace("postgres://", "postgresql+pg8000://")
+    app.config["SQLALCHEMY_DATABASE_URI"] = raw_uri
+else:
+    print("❌ Variables d'environnement manquantes pour la base de données.")
+    # Fallback local (SQLite)
+    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///app.db"
+
+app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+db = SQLAlchemy(app)
+
+
 if __name__ == '__main__':
     print("🚀 Application Flask en cours de démarrage...")
     port = int(os.environ.get('PORT', 8080))

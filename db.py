@@ -1,6 +1,6 @@
 import os
 import google.cloud.secretmanager as secretmanager
-import psycopg2
+from flask_sqlalchemy import SQLAlchemy
 
 # Initialisation du client Secret Manager (réutilisable)
 secret_manager_client = secretmanager.SecretManagerServiceClient()
