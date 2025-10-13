@@ -21,7 +21,7 @@ steps:
       - '--platform'
       - 'managed'
       - '--allow-unauthenticated' # Permet l'accès public.
-      - '--set-env-vars=GCP_PROJECT_ID=${PROJECT_ID},GCP_REGION=us-central1,DB_USER=postgres,DB_NAME=postgres,DB_HOST=10.25.176.3'
+      - '--set-env-vars=GCP_PROJECT_ID=atlantean-tide-474801-f0,GCP_REGION=us-central1,DB_USER=postgres,DB_NAME=postgres,DB_HOST=10.25.176.3'
       - '--vpc-connector=projects/${PROJECT_ID}/locations/us-central1/connectors/simple-python-app-vpc-connector'
       - '--vpc-egress=all' # Acheminer tout le trafic sortant via le connecteur VPC
     id: Deploy_to_Cloud_Run
