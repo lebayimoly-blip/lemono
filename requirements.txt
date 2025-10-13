@@ -1,10 +1,10 @@
-flask
-pandas
-werkzeug
-openpyxl
-gunicorn
-Jinja2
-flask_sqlalchemy
-psycopg2-binary
-google-cloud-storage # Pour Cloud Storage
-google-cloud-secret-manager # Pour Secret Manager
+Flask==2.3.2
+gunicorn==21.2.0
+pandas==2.1.1
+werkzeug==2.3.7
+openpyxl==3.1.2
+Jinja2==3.1.2
+flask_sqlalchemy==3.1.1
+psycopg2-binary==2.9.9
+google-cloud-storage==2.14.0
+google-cloud-secret-manager==2.16.2
