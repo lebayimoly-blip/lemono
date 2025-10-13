@@ -1,33 +1,32 @@
 steps:
-  # Étape 1: Construire l'image Docker de votre application
-  # Nous ajoutons l'option '-f Dockerfile.txt' pour spécifier le nom du fichier.
+  # Étape 1 : Construire l'image Docker
   - name: 'gcr.io/cloud-builders/docker'
-    args: ['build', '-t', 'gcr.io/${PROJECT_ID}/simple-python-app:latest', '-f', 'Dockerfile.txt', '.']
+    args: ['build', '-t', 'gcr.io/${PROJECT_ID}/vehicle-app:latest', '-f', 'Dockerfile', '.']
 
-  # Étape 2: Pousser l'image vers Artifact Registry
+  # Étape 2 : Pousser l'image vers Artifact Registry
   - name: 'gcr.io/cloud-builders/docker'
-    args: ['push', 'gcr.io/${PROJECT_ID}/simple-python-app:latest']
+    args: ['push', 'gcr.io/${PROJECT_ID}/vehicle-app:latest']
 
-  # Étape 3: Déployer l'image sur le service Cloud Run (us-central1)
+  # Étape 3 : Déployer sur Cloud Run
   - name: 'gcr.io/cloud-builders/gcloud'
     args:
       - 'run'
       - 'deploy'
-      - 'simple-python-app' # Nom du service Cloud Run
+      - 'vehicle-app'  # ✅ Nom du service Cloud Run
       - '--image'
-      - 'gcr.io/${PROJECT_ID}/simple-python-app:latest'
+      - 'gcr.io/${PROJECT_ID}/vehicle-app:latest'
       - '--region'
-      - 'us-central1' # Région de déploiement
+      - 'us-central1'
       - '--platform'
       - 'managed'
-      - '--allow-unauthenticated' # Permet l'accès public.
+      - '--allow-unauthenticated'
       - '--set-env-vars=GCP_PROJECT_ID=atlantean-tide-474801-f0,GCP_REGION=us-central1,DB_USER=postgres,DB_NAME=postgres,DB_HOST=10.25.176.3'
-      - '--vpc-connector=projects/${PROJECT_ID}/locations/us-central1/connectors/simple-python-app-vpc-con'
-      - '--vpc-egress=all' # Acheminer tout le trafic sortant via le connecteur VPC
+      - '--vpc-connector=projects/${PROJECT_ID}/locations/us-central1/connectors/vehicle-app-vpc-con'
+      - '--vpc-egress=all'
     id: Deploy_to_Cloud_Run
 
 images:
-  - 'gcr.io/${PROJECT_ID}/simple-python-app:latest'
+  - 'gcr.io/${PROJECT_ID}/vehicle-app:latest'
 
 options:
   logging: CLOUD_LOGGING_ONLY
