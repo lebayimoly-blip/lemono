@@ -1,0 +1,19 @@
+# ❌ Ne pas ignorer tous les fichiers !
+# Supprime la ligne suivante si elle existe :
+# *
+
+# ✅ Secrets et config locale
+.env
+
+# ✅ Environnement virtuel
+venv/
+__pycache__/
+*.pyc
+
+# ✅ Fichiers temporaires
+*.log
+*.sqlite3
+
+# ✅ Déploiement
+*.env.yaml
+.DS_Store

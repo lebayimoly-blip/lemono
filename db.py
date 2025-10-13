@@ -1,28 +1,39 @@
 import os
-import google.cloud.secretmanager as secretmanager
 from flask_sqlalchemy import SQLAlchemy
 
-# Initialisation du client Secret Manager (réutilisable)
-secret_manager_client = secretmanager.SecretManagerServiceClient()
+try:
+    from google.cloud import secretmanager
+    secret_manager_client = secretmanager.SecretManagerServiceClient()
+except Exception as e:
+    secret_manager_client = None
+    print("⚠️ Secret Manager non disponible localement :", e)
 
-def get_db_password_from_secret_manager(project_id, region):
+def get_db_password(project_id, region):
     """
-    Récupère le mot de passe de la base de données depuis Secret Manager.
-    Le nom du secret est construit dynamiquement selon la région.
+    Récupère le mot de passe de la base de données :
+    - depuis Secret Manager si disponible et activé
+    - sinon depuis les variables d'environnement locales
     """
-    secret_name = f"projects/{project_id}/secrets/python-github-app-db-secret-{region}/versions/latest"
-    try:
-        response = secret_manager_client.access_secret_version(name=secret_name)
-        return response.payload.data.decode("UTF-8")
-    except Exception as e:
-        print(f"Erreur lors de l'accès au secret {secret_name}: {e}")
-        return None
+    use_secret_manager = os.environ.get("USE_SECRET_MANAGER", "false").lower() == "true"
+
+    if use_secret_manager and secret_manager_client:
+        secret_name = f"projects/{project_id}/secrets/python-github-app-db-secret-{region}/versions/latest"
+        try:
+            response = secret_manager_client.access_secret_version(name=secret_name)
+            return response.payload.data.decode("UTF-8")
+        except Exception as e:
+            print(f"❌ Erreur d'accès au secret {secret_name} :", e)
+            return None
+    else:
+        return os.environ.get("DB_PASSWORD")
 
 def get_db_connection():
     """
-    Établit une connexion PostgreSQL en utilisant les variables d'environnement
-    et le mot de passe sécurisé depuis Secret Manager.
+    Établit une connexion PostgreSQL en utilisant pg8000,
+    avec mot de passe sécurisé (Secret Manager ou fallback .env).
     """
+    import pg8000
+
     project_id = os.environ.get("GCP_PROJECT_ID")
     region = os.environ.get("GCP_REGION")
     db_user = os.environ.get("DB_USER")
@@ -33,20 +44,19 @@ def get_db_connection():
         print("❌ Variables d'environnement manquantes pour la base de données.")
         return None
 
-    db_password = get_db_password_from_secret_manager(project_id, region)
+    db_password = get_db_password(project_id, region)
     if not db_password:
-        print("❌ Impossible de récupérer le mot de passe depuis Secret Manager.")
+        print("❌ Mot de passe introuvable (Secret Manager ou .env).")
         return None
 
     try:
-        conn = psycopg2.connect(
+        conn = pg8000.connect(
             host=db_host,
             user=db_user,
             password=db_password,
-            dbname=db_name
+            database=db_name
         )
         return conn
     except Exception as e:
-        print(f"❌ Erreur de connexion à la base de données: {e}")
+        print(f"❌ Erreur de connexion à la base de données :", e)
         return None
-
