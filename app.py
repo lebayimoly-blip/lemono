@@ -425,9 +425,9 @@ def reset_lebayi():
     else:
         return "❌ Utilisateur introuvable"
 
-from flask import Flask
-from db import get_db_connection  # ✅ import depuis db.py
 import os
+from flask import Flask
+from db import get_db_connection  # Assure-toi que db.py est bien présent
 
 app = Flask(__name__)
 
@@ -449,9 +449,6 @@ def index():
         return "Error: Could not connect to database."
 
 if __name__ == '__main__':
-    app.run(debug=True, host='0.0.0.0', port=int(os.environ.get('PORT', 8080)))
-
-# 🚀 Lancement de l'app
-if __name__ == '__main__':
     print("🚀 Application Flask en cours de démarrage...")
-    app.run(debug=True)
+    port = int(os.environ.get('PORT', 8080))
+    app.run(host='0.0.0.0', port=port)
