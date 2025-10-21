@@ -5,17 +5,36 @@
 {% block content %}
   <h2 class="mb-4">Détail de l’incident</h2>
 
-  <p class="fs-5">{{ incident['description'] }}</p>
+  <div class="bg-light p-4 rounded shadow-sm" style="max-width: 600px; margin: auto;">
+    <p class="fs-5">{{ incident.description }}</p>
 
-  {% if incident['created_at'] %}
-    {% set date = incident['created_at'][:10] %}
-    {% set heure = incident['created_at'][11:] %}
-    <p><strong>Ajouté le :</strong> {{ date }} à {{ heure }}</p>
-  {% else %}
-    <p><strong>Date :</strong> inconnue</p>
-  {% endif %}
+    {% if incident.timestamp %}
+      {% set date = incident.timestamp[:10] %}
+      {% set heure = incident.timestamp[11:] %}
+      <p><strong>Ajouté le :</strong> {{ date }} à {{ heure }}</p>
+    {% else %}
+      <p><strong>Date :</strong> inconnue</p>
+    {% endif %}
+
+    {% if incident.created_by %}
+      <p><strong>Saisi par :</strong> {{ incident.created_by }}</p>
+    {% endif %}
+
+    {% if incident.photo %}
+      <div class="mt-3 text-center">
+        <img src="{{ url_for('static', filename='uploads/' + incident.photo) }}" alt="Photo de l’incident" class="img-fluid rounded" style="max-width: 400px;">
+      </div>
+    {% else %}
+      <p class="text-muted">Aucune photo associée à cet incident.</p>
+    {% endif %}
+  </div>
 
   <div class="text-center mt-4">
     <a href="/dashboard" class="btn btn-outline-primary">← Retour au tableau de bord</a>
   </div>
+
+  <div class="text-center mt-4">
+    <a href="/dashboard" class="btn btn-outline-primary">⬅ Retour au tableau de bord</a>
+  </div>
+
 {% endblock %}

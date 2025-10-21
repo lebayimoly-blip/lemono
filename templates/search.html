@@ -3,7 +3,7 @@
 {% block title %}Recherche Véhicule{% endblock %}
 
 {% block content %}
-  <h1>Recherche de véhicule</h1>
+  <h1 style="color: #FFFFFF;">Recherche de véhicule</h1>
 
   <div class="container">
     <div class="row justify-content-center">
@@ -16,7 +16,7 @@
       </div>
     </div>
 
-    <div class="results">
+    <div class="results mt-4">
       {% if result %}
         <h2>✅ Véhicule trouvé :</h2>
         <p><strong>Plaque :</strong> {{ result['plate'] }}</p>
@@ -29,12 +29,17 @@
         {% if result['photo'] %}
           <img src="{{ url_for('static', filename='uploads/' ~ result['photo']) }}" alt="Photo du véhicule" class="img-fluid mt-3">
         {% endif %}
-      {% elif result is not none %}
-        <p class="no-result">❌ Aucun résultat, veuillez vérifier vos informations.</p>
+
+        <h2 class="mt-4">✅ Résultat trouvé :</h2>
+        <p>
+          <a href="{{ url_for('vehicle_detail', plate=result['plate']) }}">
+            🔍 Voir les détails du véhicule {{ result['plate'] }}
+          </a>
+        </p>
       {% endif %}
 
       {% if results %}
-        <h2>Résultats :</h2>
+        <h2 class="mt-5">Résultats :</h2>
         <ul>
           {% for v in results %}
             <li>
@@ -45,18 +50,14 @@
             </li>
           {% endfor %}
         </ul>
-      {% elif request.method == 'POST' %}
-        <div class="no-result">Aucun résultat, veuillez vérifier vos informations 🤔</div>
       {% endif %}
 
-      {% if result %}
-        <h2>✅ Résultat trouvé :</h2>
-        <p><a href="{{ url_for('vehicle_detail', plate=result['plate']) }}">
-          🔍 Voir les détails du véhicule {{ result['plate'] }}
-        </a></p>
-      {% elif result is not none %}
-        <p class="no-result">❌ Aucun résultat, veuillez vérifier vos informations.</p>
+      {% if request.method == 'POST' and not result and not results %}
+        <div class="no-result">❌ Aucun résultat, veuillez vérifier vos informations.</div>
       {% endif %}
     </div>
+  </div>
+<div class="text-center mt-4">
+    <a href="/dashboard" class="btn btn-outline-primary">⬅ Retour au tableau de bord</a>
   </div>
 {% endblock %}

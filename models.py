@@ -43,5 +43,6 @@ class Incident(db.Model):
     photo = db.Column(db.String, nullable=True)
     timestamp = db.Column(db.String, nullable=False)
     vehicle_plate = db.Column(db.String, db.ForeignKey('vehicle.plate'), nullable=False)
+    type = db.Column(db.String(50), nullable=False, default='général')  # ✅ Champ ajouté
 
     vehicle = db.relationship('Vehicle', backref=db.backref('incidents', cascade='all, delete'))

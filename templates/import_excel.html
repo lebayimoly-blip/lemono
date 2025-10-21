@@ -50,8 +50,6 @@
   </style>
 </head>
 <body>
-{% include 'navbar.html' %}
-
 <p>
   📄 <a href="{{ url_for('static', filename='modele_vehicules.xlsx') }}" download style="color:#FFD700; font-weight:bold;">
     Télécharger le modèle Excel
@@ -101,7 +99,8 @@
     </ul>
   </div>
 {% endif %}
-
-
 </body>
+ <div class="text-center mt-4">
+    <a href="/dashboard" class="btn btn-outline-primary">⬅ Retour au tableau de bord</a>
+  </div>
 </html>

@@ -3,10 +3,10 @@
 {% block title %}Ajouter un incident{% endblock %}
 
 {% block content %}
-  <h2 class="mb-4">Ajouter un nouvel incident</h2>
+  <h2 class="mb-4 text-center">Ajouter un nouvel incident</h2>
 
-  {% if message %}
-    <p class="text-success fw-bold">{{ message }}</p>
+  {% if error %}
+    <p class="text-danger fw-bold text-center">{{ error }}</p>
   {% endif %}
 
   <form method="POST" enctype="multipart/form-data" class="bg-white p-4 rounded shadow-sm border border-primary-light" style="max-width: 600px; margin: auto;">
@@ -15,7 +15,7 @@
       <select name="plate" id="plate" class="form-select" required>
         <option value="">-- Choisir une plaque --</option>
         {% for vehicle in vehicles %}
-          <option value="{{ vehicle['plate'] }}">{{ vehicle['plate'] }}</option>
+          <option value="{{ vehicle.plate }}">{{ vehicle.plate }}</option>
         {% endfor %}
       </select>
     </div>
@@ -25,10 +25,10 @@
       <textarea name="description" id="description" rows="4" class="form-control" required></textarea>
     </div>
 
-    <div class="mb-3">
-      <label for="photo" class="form-label">Photo de l'incident :</label>
-      <input type="file" name="photo" id="photo" accept="image/*" class="form-control">
-    </div>
+  <div class="mb-3">
+  <label for="photo" class="form-label">Photo de l'incident :</label>
+  <input type="file" name="photo" id="photo" accept="image/*" class="form-control" required>
+</div>
 
     <button type="submit" class="btn btn-primary w-100">Ajouter l'incident</button>
   </form>

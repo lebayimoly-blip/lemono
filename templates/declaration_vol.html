@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="form-container">
+    <h2 class="form-title">Déclaration de vol</h2>
+
+    <form method="POST" enctype="multipart/form-data" action="/declaration-vol" class="styled-form">
+      <div class="form-group">
+        <label for="immatriculation">Immatriculation</label>
+        <select name="immatriculation" id="immatriculation" class="form-select" required>
+          <option value="" disabled selected>-- Sélectionner un véhicule --</option>
+          {% for vehicle in vehicles %}
+            <option value="{{ vehicle.plate }}"
+              data-marque="{{ vehicle.brand }}"
+              data-modele="{{ vehicle.model }}">
+              {{ vehicle.plate }} — {{ vehicle.brand }} {{ vehicle.model }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="marque_modele">Marque et modèle</label>
+        <input type="text" name="marque_modele" id="marque_modele" required>
+      </div>
+
+      <div class="form-group">
+        <label for="couleur">Couleur</label>
+        <input type="text" name="couleur" id="couleur" required>
+      </div>
+
+      <div class="form-group">
+        <label for="numero_serie">Numéro de série</label>
+        <input type="text" name="numero_serie" id="numero_serie" required>
+      </div>
+
+      <div class="form-group">
+        <label for="circonstances">Circonstances du vol</label>
+        <textarea name="circonstances" id="circonstances" rows="4" required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="photo1">Photo du véhicule</label>
+        <input type="file" name="photo1" id="photo1" accept="image/*" required>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">Soumettre la déclaration</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="text-center mt-4">
+    <a href="/dashboard" class="btn btn-outline-primary">⬅ Retour au tableau de bord</a>
+  </div>
+
+<script>
+  $(document).ready(function () {
+    $('#immatriculation').on('select2:select', function (e) {
+      const selectedOption = e.params.data.element;
+      const marque = selectedOption.getAttribute('data-marque') || '';
+      const modele = selectedOption.getAttribute('data-modele') || '';
+      $('#marque_modele').val(marque + ' ' + modele);
+    });
+  });
+</script>
+{% endblock %}

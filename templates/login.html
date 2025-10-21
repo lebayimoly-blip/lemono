@@ -4,9 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Connexion</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='logo_prado.png') }}">
+
+  <!-- Feuilles de style -->
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-  <!-- Ajout de Font Awesome pour les icônes -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Styles personnalisés -->
   <style>
     body {
       background-color: #228B22;
@@ -91,6 +97,7 @@
     }
   </style>
 </head>
+
 <body>
   {% include 'navbar.html' %}
 
@@ -99,19 +106,21 @@
       Bienvenue dans <span class="highlight">LEMONO</span>
       <i class="fas fa-search search-icon"></i>
     </h1>
+
     <div class="slogan">l'application qui voit et sait tout</div>
 
     <form method="post">
       <input type="text" name="username" placeholder="Nom d'utilisateur" required>
       <input type="password" name="password" placeholder="Mot de passe" required>
-      <button type="submit">Se connecter</button>
+      <div class="text-center mt-4">
+  <button type="submit">Se connecter</button>
     </form>
 
     {% if error %}
       <div class="message">{{ error }}</div>
     {% endif %}
   </div>
-</body>
-{% include 'footer.html' %}
 
+  {% include 'footer.html' %}
+</body>
 </html>

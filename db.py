@@ -1,6 +1,11 @@
 import os
 from flask_sqlalchemy import SQLAlchemy
+from dotenv import load_dotenv
 
+# 🔄 Charge les variables d'environnement depuis .env
+load_dotenv()
+
+# 🔐 Initialise le client Secret Manager si disponible
 try:
     from google.cloud import secretmanager
     secret_manager_client = secretmanager.SecretManagerServiceClient()

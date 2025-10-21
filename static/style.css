@@ -1,3 +1,4 @@
+/* 🎨 Variables globales */
 :root {
   --primary-dark: #1F2F56;     /* Bleu nuit */
   --primary-light: #4F8FC0;    /* Bleu clair */
@@ -7,111 +8,57 @@
   --highlight-yellow: #FFD700; /* Jaune vif */
 }
 
-/* Corps de page */
+/* 🌐 Corps de page */
 body {
   font-family: 'Segoe UI', sans-serif;
   background-color: var(--background-light);
+  background-image: url('/static/fond1.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   margin: 0;
   padding: 0;
   color: var(--primary-dark);
 }
 
-/* En-tête */
-header {
-  background-color: var(--primary-dark);
-  color: var(--text-light);
-  padding: 20px;
-  text-align: center;
+/* 🧭 Navigation */
+.navbar {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 1000;
 }
 
-/* Titres */
-h1 {
-  margin: 0;
-  font-size: 2em;
+.home-link,
+.logout-link {
+  background-color: var(--highlight-yellow);
   color: var(--primary-dark);
-}
-
-/* Formulaires */
-form {
-  background-color: var(--text-light);
-  padding: 20px;
-  margin: 30px auto;
-  max-width: 500px;
-  border-radius: 8px;
-  box-shadow: 0 0 10px rgba(31, 47, 86, 0.1);
-  border: 2px solid var(--primary-light);
-}
-
-/* Champs */
-input[type="text"],
-input[type="password"] {
-  width: 100%;
-  padding: 10px;
-  margin-bottom: 15px;
-  border: 1px solid var(--primary-light);
-  border-radius: 4px;
-}
-
-/* Boutons */
-button {
-  background-color: var(--primary-light);
-  color: var(--text-light);
-  border: none;
   padding: 10px 20px;
+  border-radius: 8px;
+  text-decoration: none;
   font-weight: bold;
-  border-radius: 4px;
-  cursor: pointer;
+  box-shadow: 0 0 5px rgba(0,0,0,0.2);
   transition: background-color 0.3s ease;
 }
 
-button:hover {
-  background-color: var(--primary-dark);
+.home-link:hover,
+.logout-link:hover {
+  background-color: #e6c200;
 }
 
-/* Liens */
-a {
-  color: var(--primary-light);
-  text-decoration: none;
-}
-
-a:hover {
-  text-decoration: underline;
-}
-
-/* Résultats */
-.results {
-  background-color: var(--accent-green);
-  border-left: 5px solid var(--primary-light);
-  padding: 15px;
-  margin: 20px auto;
-  max-width: 500px;
-  border-radius: 4px;
-  color: var(--primary-dark);
-}
-
-/* Bouton de déconnexion */
+/* 🔓 Déconnexion */
 .logout-button {
   margin-top: 40px;
   text-align: center;
 }
 
 .logout-link {
-  background-color: var(--highlight-yellow);
-  color: var(--primary-dark);
+  font-size: 1.1em;
   padding: 15px 30px;
   border-radius: 10px;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 1.1em;
-  box-shadow: 0 0 10px rgba(0,0,0,0.3);
-  transition: background-color 0.3s ease;
-  position: relative;
   display: inline-block;
+  position: relative;
   overflow: hidden;
-}
-
-.logout-link:hover {
-  background-color: #e6c200;
 }
 
 .logout-link .car {
@@ -125,54 +72,132 @@ a:hover {
   left: 10px;
 }
 
-/* Navbar */
-.navbar {
-  position: fixed;
-  top: 10px;
-  left: 10px;
-  z-index: 1000;
-}
-
-.home-link {
-  background-color: var(--highlight-yellow);
-  color: var(--primary-dark);
-  padding: 10px 20px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: bold;
-  box-shadow: 0 0 5px rgba(0,0,0,0.2);
-  transition: background-color 0.3s ease;
-}
-
-.home-link:hover {
-  background-color: #e6c200;
-}
-
-body {
-  background-image: url('/static/fond1.png');
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-}
-
-.login-wrapper {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 100vh;
-}
-
+/* 🧱 Structure principale */
+.login-wrapper,
 .dashboard-wrapper {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 80vh;
   text-align: center;
+}
+
+.login-wrapper {
+  height: 100vh;
+}
+
+.dashboard-wrapper {
+  min-height: 80vh;
   padding: 20px;
 }
+
+/* 🧩 En-tête */
+header {
+  background-color: var(--primary-dark);
+  color: var(--text-light);
+  padding: 20px;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: 2em;
+  color: var(--text-light) !important;
+}
+
+/* 📋 Formulaires */
+form,
+.form-container {
+  background-color: var(--text-light);
+  padding: 20px;
+  margin: 30px auto;
+  max-width: 600px;
+  border-radius: 8px;
+  border: 2px solid var(--primary-light);
+  box-shadow: 0 0 10px rgba(31, 47, 86, 0.1);
+}
+
+.form-title {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.form-group {
+  margin-bottom: 1.2rem;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 0.4rem;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="file"],
+textarea {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+/* 🔘 Boutons */
+button,
+.btn-primary {
+  background-color: var(--primary-light);
+  color: var(--text-light);
+  border: none;
+  padding: 0.7rem 1.5rem;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button:hover,
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+}
+
+.form-actions {
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+/* 🔗 Liens */
+a {
+  color: var(--primary-light);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ✅ Résultats */
+.results {
+  background-color: var(--accent-green);
+  border-left: 5px solid var(--primary-light);
+  padding: 15px;
+  margin: 20px auto;
+  max-width: 500px;
+  border-radius: 4px;
+  color: var(--primary-dark);
+}
+
+/* ✨ Mise en valeur */
 .highlight {
-  color: #FFD700;
+  color: var(--highlight-yellow);
+  font-weight: bold;
+}
+
+.alert-red {
+  background-color: #ffe5e5;
+  border-left: 5px solid red;
+  padding: 10px;
+  margin: 10px 0;
+  color: #900;
   font-weight: bold;
 }

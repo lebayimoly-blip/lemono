@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Liste des incidents{% endblock %}
+
+{% block content %}
+  <div class="container mt-4">
+    <h2 class="mb-4 text-center">📋 Incidents enregistrés</h2>
+
+    {% if incidents %}
+      {% for incident in incidents %}
+        <div class="incident mb-4 p-3 border-start border-warning bg-light rounded shadow-sm">
+          <p><strong>Véhicule :</strong> {{ incident.vehicle_plate }}</p>
+          {% if incident.timestamp %}
+            {% set date = incident.timestamp[:10] %}
+            {% set heure = incident.timestamp[11:] %}
+            <p><strong>Publié le :</strong> {{ date }} à {{ heure }}</p>
+          {% endif %}
+          {% if incident.created_by %}
+            <p><strong>Saisi par :</strong> {{ incident.created_by }}</p>
+          {% endif %}
+          <p><strong>Description :</strong> {{ incident.description }}</p>
+
+          {% if incident.photo %}
+            <img src="{{ url_for('static', filename='uploads/' ~ incident.photo) }}" alt="Photo de l’incident" class="img-fluid mt-2" style="max-width:300px;">
+          {% else %}
+            <p class="text-muted">Aucune photo associée.</p>
+          {% endif %}
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="text-muted text-center">Aucun incident enregistré.</p>
+    {% endif %}
+
+    <div class="text-center mt-4">
+      <a href="/dashboard" class="btn btn-outline-primary">⬅ Retour au tableau de bord</a>
+    </div>
+  </div>
+{% endblock %}

@@ -42,20 +42,21 @@
       padding: 10px;
       border: 1px solid #ccc;
       text-align: left;
+      vertical-align: top;
     }
 
-    form {
-      margin-top: 30px;
-      background: white;
-      padding: 20px;
-      border-radius: 10px;
+    form.user-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
     input, select {
       padding: 8px;
-      margin: 5px 0;
       width: 100%;
       box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 4px;
     }
 
     button {
@@ -66,6 +67,7 @@
       border-radius: 6px;
       cursor: pointer;
       font-weight: bold;
+      transition: background-color 0.3s ease;
     }
 
     button:hover {
@@ -86,8 +88,6 @@
   </style>
 </head>
 <body>
-  {% include 'navbar.html' %}
-
   <div class="container">
     <h1>👑 Super utilisateur : {{ session['admin'] }}</h1>
     <h2>📋 Liste des utilisateurs</h2>
@@ -106,29 +106,34 @@
         {% for user in users %}
         <tr>
           <td>{{ user['id'] }}</td>
-          <td>{{ user['username'] }}</td>
-          <td>{{ user['email'] }}</td>
-          <td>{{ user['role'] }}</td>
           <td>
-            <form method="POST" style="display:inline;">
+            <form method="POST" class="user-form">
               <input type="hidden" name="user_id" value="{{ user['id'] }}">
               <input type="text" name="username" value="{{ user['username'] }}" required>
+          </td>
+          <td>
               <input type="email" name="email" value="{{ user['email'] }}">
-              <input type="text" name="password" placeholder="Nouveau mot de passe">
+          </td>
+          <td>
               <select name="role">
                 <option value="admin" {% if user['role'] == 'admin' %}selected{% endif %}>Admin</option>
                 <option value="agent" {% if user['role'] == 'agent' %}selected{% endif %}>Agent</option>
                 <option value="lecteur" {% if user['role'] == 'lecteur' %}selected{% endif %}>Lecteur</option>
               </select>
+          </td>
+          <td>
+              <input type="text" name="password" placeholder="Nouveau mot de passe">
               <button type="submit">💾 Modifier</button>
+              <a href="/admin/users/delete/{{ user['id'] }}" class="delete-link" onclick="return confirm('Supprimer cet utilisateur ?')">🗑️ Supprimer</a>
             </form>
-            <a href="/admin/users/delete/{{ user['id'] }}" class="delete-link" onclick="return confirm('Supprimer cet utilisateur ?')">🗑️ Supprimer</a>
           </td>
         </tr>
         {% endfor %}
       </tbody>
-    
-    </form>
+    </table>
   </div>
 </body>
+  <div class="text-center mt-4">
+    <a href="/dashboard" class="btn btn-outline-primary">⬅ Retour au tableau de bord</a>
+  </div>
 </html>

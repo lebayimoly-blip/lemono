@@ -4,9 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tableau de bord</title>
+
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <style>
+
+    <style>
     body {
       background-color: #228B22;
       font-family: 'Segoe UI', sans-serif;
@@ -102,7 +104,6 @@
   </style>
 </head>
 <body>
-  {% include 'navbar.html' %}
 
   <div class="dashboard-wrapper">
     <h1>Bienvenue {{ session['admin'] }}</h1>
@@ -138,24 +139,25 @@
         <a href="/import_excel">Charger</a>
       </div>
 
-      {% if admin == 'lebayi moly' and role == 'admin' %}
+      <div class="card">
+  <h2><i class="fas fa-bell"></i> Déclarer un vol</h2>
+  <a href="/declaration-vol">🚨 Déclarer</a>
+</div>
+
+      {% if session['admin']|lower == 'lebayi moly' and session['role'] == 'admin' %}
         <div class="card">
           <h2><i class="fas fa-users-cog"></i> Gestion des utilisateurs</h2>
           <a href="/admin/users">Accéder</a>
         </div>
-      {% endif %}
 
-      {% if session['role'] == 'admin' %}
         <div class="card">
           <h2><i class="fas fa-user-plus"></i> Ajouter un utilisateur</h2>
           <a href="/admin/add_user">Créer</a>
         </div>
       {% endif %}
     </div>
-
-    <div class="logout-button">
-      <a href="/logout" class="logout-link">
-        <i class="fas fa-sign-out-alt"></i> Se déconnecter <i class="fas fa-car"></i>
+  <a href="/logout" class="btn btn-outline-primary">🔓 Se déconnecter</a>
+</div>
       </a>
     </div>
   </div>

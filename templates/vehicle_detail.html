@@ -3,34 +3,28 @@
 {% block title %}Fiche véhicule{% endblock %}
 
 {% block content %}
-  <h1 class="mb-4">Fiche du véhicule</h1>
+  <h1 class="mb-4" style="color: #FFFFFF;">Fiche du véhicule</h1>
 
   {% if message %}
     <p class="text-success fw-bold">{{ message }}</p>
   {% endif %}
 
   {% if vehicle.photo %}
-    <img src="{{ url_for('static', filename='uploads/' + vehicle.photo) }}" alt="Photo du véhicule" class="img-fluid mb-3" style="max-width:300px;">
+    <img src="{{ url_for('static', filename='uploads/' ~ vehicle.photo) }}" alt="Photo du véhicule" class="img-fluid mb-3" style="max-width:300px;">
   {% else %}
     <p class="text-danger">Aucune photo disponible</p>
   {% endif %}
 
-  <form method="POST" enctype="multipart/form-data" class="bg-light p-4 rounded mb-4" style="max-width: 600px; margin: auto;">
-    <label for="photo" class="form-label">📸 Nouvelle photo du véhicule :</label>
-    <input type="file" name="photo" accept="image/*" class="form-control mb-3" required>
-    <button type="submit" class="btn btn-success w-100">Mettre à jour la photo</button>
-  </form>
-
   <div class="results mb-4">
-    <p><strong>Plaque :</strong> {{ vehicle['plate'] }}</p>
-    <p><strong>Propriétaire :</strong> {{ vehicle['owner'] }}</p>
-    <p><strong>Assurance :</strong> {{ vehicle['insurance_expiry'] }}</p>
-    <p><strong>Marque :</strong> {{ vehicle['brand'] }}</p>
-    <p><strong>Modèle :</strong> {{ vehicle['model'] }}</p>
-    <p><strong>1ère immatriculation :</strong> {{ vehicle['first_registration'] }}</p>
+    <p><strong>Plaque :</strong> {{ vehicle.plate }}</p>
+    <p><strong>Propriétaire :</strong> {{ vehicle.owner }}</p>
+    <p><strong>Assurance :</strong> {{ vehicle.insurance_expiry }}</p>
+    <p><strong>Marque :</strong> {{ vehicle.brand }}</p>
+    <p><strong>Modèle :</strong> {{ vehicle.model }}</p>
+    <p><strong>1ère immatriculation :</strong> {{ vehicle.first_registration }}</p>
     <p><strong>Dernier entretien :</strong>
-      {% if vehicle['last_maintenance'] %}
-        {{ vehicle['last_maintenance'] }}
+      {% if vehicle.last_maintenance %}
+        {{ vehicle.last_maintenance }}
       {% else %}
         <span class="text-muted">Non renseigné</span>
       {% endif %}
@@ -38,15 +32,27 @@
   </div>
 
   <div class="container">
-    <h3 class="mb-3">📋 Historique des incidents</h3>
+    <h3 class="mb-3" style="color: #FFFFFF;">📋 Historique des incidents</h3>
 
     {% if incidents %}
       {% for incident in incidents %}
-        <div class="incident mb-3 p-3 border-start border-warning bg-light rounded">
-          <p><strong>Publié le :</strong> {{ incident['created_at'] }}</p>
-          <p>{{ incident['description'] }}</p>
-          {% if incident['photo'] %}
-            <img src="{{ url_for('static', filename='uploads/' + incident['photo']) }}" alt="Photo de l’incident" class="img-fluid mt-2">
+        <div class="incident mb-3 p-3 border-start border-warning bg-light rounded {% if incident.type == 'vol' %}alert-red{% endif %}">
+          {% if incident.timestamp %}
+            {% set date = incident.timestamp[:10] %}
+            {% set heure = incident.timestamp[11:] %}
+            <p><strong>Publié le :</strong> {{ date }} à {{ heure }}</p>
+          {% endif %}
+          {% if incident.created_by %}
+            <p><strong>Saisi par :</strong> {{ incident.created_by }}</p>
+          {% endif %}
+          <p>{{ incident.description }}</p>
+          {% if incident.type == 'vol' %}
+            <p class="text-danger">
+              🔴 Véhicule volé le {{ incident.timestamp[:10] | replace('-', '/') }}
+            </p>
+          {% endif %}
+          {% if incident.photo and incident.photo|length > 0 %}
+            <img src="{{ url_for('static', filename='uploads/' ~ incident.photo) }}" alt="Photo de l’incident" class="img-fluid mt-2" style="max-width:300px;">
           {% endif %}
         </div>
       {% endfor %}
@@ -55,7 +61,7 @@
     {% endif %}
 
     {% if session['role'] == 'agent' %}
-      <form method="POST" action="{{ url_for('add_incident', plate=vehicle['plate']) }}" enctype="multipart/form-data" class="bg-white p-4 rounded shadow-sm border border-primary-light mt-4">
+      <form method="POST" enctype="multipart/form-data" class="bg-white p-4 rounded shadow-sm border border-primary-light mt-4">
         <label for="description" class="form-label">📝 Description de l’incident :</label>
         <textarea name="description" class="form-control mb-3" required></textarea>
 
@@ -65,5 +71,9 @@
         <button type="submit" class="btn btn-primary w-100">Ajouter l’incident</button>
       </form>
     {% endif %}
+
+    <div class="text-center mt-4">
+      <a href="/dashboard" class="btn btn-outline-primary">⬅ Retour au tableau de bord</a>
+    </div>
   </div>
 {% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="form-container">
+    <h2 class="form-title">Déclaration de vol</h2>
+
+    {% if data %}
+      <div class="results">
+        <p><strong>Immatriculation :</strong> {{ data.immatriculation }}</p>
+        <p><strong>Marque et modèle :</strong> {{ data.marque_modele }}</p>
+        <p><strong>Couleur :</strong> {{ data.couleur }}</p>
+        <p><strong>Numéro de série :</strong> {{ data.numero_serie }}</p>
+        <p><strong>Date :</strong> {{ data.date }}</p>
+        <p><strong>Circonstances :</strong><br>{{ data.circonstances }}</p>
+      </div>
+    {% endif %}
+
+    {% if photo1_url %}
+      <h3 style="margin-top: 2rem;">Photo du véhicule</h3>
+      <div class="form-group">
+        <label><strong>Photo :</strong></label><br>
+        <img src="{{ photo1_url }}" alt="Photo du véhicule"
+             style="max-width:100%; border: 1px solid #ccc; border-radius: 4px;">
+      </div>
+    {% endif %}
+
+    {% if data and photo1_url %}
+      <div class="form-actions" style="margin-top: 2rem;">
+        <button type="button" onclick="window.print()" class="btn-primary">🖨️ Imprimer</button>
+
+        <form method="POST" action="/generate-pdf" style="display: inline;">
+          {% for key, value in data.items() %}
+            <input type="hidden" name="{{ key }}" value="{{ value }}">
+          {% endfor %}
+          <input type="hidden" name="photo1" value="{{ photo1_url }}">
+          <button type="submit" class="btn-primary" style="margin-left: 10px;">📄 Télécharger le PDF</button>
+        </form>
+      </div>
+    {% endif %}
+  </div>
+<div class="text-center mt-4">
+    <a href="/dashboard" class="btn btn-outline-primary">⬅ Retour au tableau de bord</a>
+  </div>
+{% endblock %}

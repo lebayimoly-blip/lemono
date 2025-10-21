@@ -3,7 +3,7 @@
 {% block title %}Modifier un véhicule{% endblock %}
 
 {% block content %}
-  <h1 class="mb-4">🔧 Modifier un véhicule</h1>
+  <h1 class="mb-4" style="color: #FFFFFF;">🔧 Modifier un véhicule</h1>
 
   <form method="post" action="{{ url_for('select_vehicle') }}" class="bg-white p-4 rounded shadow-sm border border-primary-light" style="max-width: 500px; margin: auto;">
     <div class="mb-3">
@@ -17,4 +17,7 @@
 
     <button type="submit" class="btn btn-primary w-100">Modifier</button>
   </form>
+  <div class="text-center mt-4">
+    <a href="/dashboard" class="btn btn-outline-primary">⬅ Retour au tableau de bord</a>
+  </div>
 {% endblock %}
