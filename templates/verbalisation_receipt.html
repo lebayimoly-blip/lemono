@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Reçu de paiement — PV #{{ v.id }}</title>
+  <style>
+    body { font-family: 'DejaVu Sans', Arial, sans-serif; color: #222; padding: 30px; }
+    .header { text-align: center; border-bottom: 3px solid #228B22; padding-bottom: 14px; margin-bottom: 24px; }
+    .header h1 { color: #228B22; margin: 0 0 4px; font-size: 1.4em; }
+    .header .subtitle { color: #666; font-size: 0.9em; }
+    .stamp { display: inline-block; margin-top: 10px; padding: 4px 16px; border: 2px solid #228B22; color: #228B22; border-radius: 6px; font-weight: bold; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    td { padding: 8px 4px; border-bottom: 1px solid #eee; }
+    td:first-child { color: #666; width: 40%; }
+    .amount { font-size: 1.6em; font-weight: bold; color: #228B22; text-align: center; margin: 24px 0; }
+    .footer { margin-top: 40px; font-size: 0.75em; color: #999; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>REÇU DE PAIEMENT D'AMENDE</h1>
+    <div class="subtitle">République Gabonaise — Contrôle routier</div>
+    <div class="stamp">PAYÉ</div>
+  </div>
+
+  <table>
+    <tr><td>N° de procès-verbal</td><td>PV #{{ v.id }}</td></tr>
+    <tr><td>Infraction</td><td>{{ v.infraction_type.label }}</td></tr>
+    <tr><td>Plaque d'immatriculation</td><td>{{ v.plate_input }}</td></tr>
+    {% if v.driver_name %}<tr><td>Conducteur</td><td>{{ v.driver_name }}</td></tr>{% endif %}
+    {% if v.location %}<tr><td>Lieu du contrôle</td><td>{{ v.location }}</td></tr>{% endif %}
+    <tr><td>Date d'émission du PV</td><td>{{ v.timestamp }}</td></tr>
+    <tr><td>Date de paiement</td><td>{{ v.paid_at }}</td></tr>
+  </table>
+
+  <div class="amount">Montant payé : {{ v.amount|fcfa }}</div>
+
+  <div class="footer">
+    Document généré électroniquement — référence PV #{{ v.id }} / {{ v.public_token }}
+  </div>
+</body>
+</html>

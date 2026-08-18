@@ -1,118 +1,62 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Ajouter ou modifier un véhicule</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <style>
-        body {
-            font-family: 'Segoe UI', sans-serif;
-            background-color: #f4f6f8;
-            margin: 0;
-            padding: 2rem;
-        }
+{% extends 'base.html' %}
 
-        h1 {
-            text-align: center;
-            color: #333;
-        }
+{% block title %}Ajouter un véhicule{% endblock %}
 
-        form {
-            max-width: 600px;
-            margin: 2rem auto;
-            background-color: #fff;
-            padding: 2rem;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
+{% block content %}
+  <h1 class="mb-4 text-center">📋 Ajouter ou modifier un véhicule</h1>
 
-        label {
-            display: block;
-            margin-top: 1rem;
-            font-weight: bold;
-            color: #555;
-        }
+  {% if message %}
+    <div class="alert alert-success text-center fw-bold" style="max-width:600px;margin:0 auto 20px;">{{ message }}</div>
+  {% endif %}
 
-        input[type="text"],
-        input[type="date"],
-        input[type="file"] {
-            width: 100%;
-            padding: 0.6rem;
-            margin-top: 0.3rem;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            box-sizing: border-box;
-        }
+  <form method="POST" enctype="multipart/form-data" class="bg-white p-4 rounded shadow-sm border border-primary-light" style="max-width: 600px; margin: auto;">
+    <div class="mb-3">
+      <label for="plate" class="form-label">Immatriculation *</label>
+      <input type="text" id="plate" name="plate" class="form-control" required>
+    </div>
 
-        button {
-            margin-top: 2rem;
-            width: 100%;
-            padding: 0.8rem;
-            background-color: #007BFF;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-        }
+    <div class="mb-3">
+      <label for="owner" class="form-label">Propriétaire *</label>
+      <input type="text" id="owner" name="owner" class="form-control" required>
+    </div>
 
-        button:hover {
-            background-color: #0056b3;
-        }
+    <div class="mb-3">
+      <label for="insurance_expiry" class="form-label">Expiration assurance *</label>
+      <input type="date" id="insurance_expiry" name="insurance_expiry" class="form-control" required>
+    </div>
 
-        p {
-            text-align: center;
-            margin-top: 1rem;
-        }
+    <div class="mb-3">
+      <label for="first_registration" class="form-label">Première immatriculation *</label>
+      <input type="date" id="first_registration" name="first_registration" class="form-control" required>
+    </div>
 
-        .message {
-            text-align: center;
-            color: green;
-            font-weight: bold;
-            margin-bottom: 1rem;
-        }
-    </style>
-</head>
-<body>
-    <h1>📋 Ajouter ou modifier un véhicule</h1>
+    <hr>
+    <p class="text-muted small mb-3">Les champs suivants ne sont utilisés que lors de la création d'un nouveau véhicule.</p>
 
-    {% if message %}
-        <div class="message">{{ message }}</div>
-    {% endif %}
+    <div class="mb-3">
+      <label for="brand" class="form-label">Marque</label>
+      <input type="text" id="brand" name="brand" class="form-control">
+    </div>
 
-    <form method="POST" enctype="multipart/form-data">
-        <label for="plate">Immatriculation *</label>
-        <input type="text" name="plate" required>
+    <div class="mb-3">
+      <label for="model" class="form-label">Modèle</label>
+      <input type="text" id="model" name="model" class="form-control">
+    </div>
 
-        <label for="owner">Propriétaire *</label>
-        <input type="text" name="owner" required>
+    <div class="mb-3">
+      <label for="last_maintenance" class="form-label">Dernière maintenance</label>
+      <input type="date" id="last_maintenance" name="last_maintenance" class="form-control">
+    </div>
 
-        <label for="insurance_expiry">Expiration assurance *</label>
-        <input type="date" name="insurance_expiry" required>
+    <div class="mb-3">
+      <label for="photo" class="form-label">Photo du véhicule</label>
+      <input type="file" id="photo" name="photo" accept="image/*" class="form-control">
+    </div>
 
-        <label for="first_registration">Première immatriculation *</label>
-        <input type="date" name="first_registration" required>
+    <button type="submit" class="btn btn-primary w-100">💾 Enregistrer</button>
+  </form>
 
-        <hr>
-
-        <label for="brand">Marque (si nouveau véhicule)</label>
-        <input type="text" name="brand">
-
-        <label for="model">Modèle (si nouveau véhicule)</label>
-        <input type="text" name="model">
-
-        <label for="last_maintenance">Dernière maintenance</label>
-        <input type="date" name="last_maintenance">
-
-        <label for="photo">Photo du véhicule</label>
-        <input type="file" name="photo" accept="image/*">
-
-        <button type="submit">💾 Enregistrer</button>
-    </form>
-
-      <div class="text-center mt-4">
+  <div class="text-center mt-4">
     <a href="/dashboard" class="btn btn-outline-primary">⬅ Retour au tableau de bord</a>
   </div>
-</body>
-</html>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Parc automobile{% endblock %}
+
+{% block content %}
+  <h1 class="mb-4" style="color: #FFFFFF;">🚗 Parc automobile ({{ vehicles|length }})</h1>
+
+  <div class="table-responsive">
+    <table class="table table-striped bg-white rounded">
+      <thead>
+        <tr>
+          <th>Plaque</th>
+          <th>Propriétaire</th>
+          <th>Marque / Modèle</th>
+          <th>Assurance</th>
+          <th>Statut</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for v in vehicles %}
+          {% set alerts = vehicle_alerts(v) %}
+          <tr class="{{ 'table-danger' if alerts|selectattr('level','equalto','danger')|list else ('table-warning' if alerts else '') }}">
+            <td><strong>{{ v.plate }}</strong></td>
+            <td>{{ v.owner }}</td>
+            <td>{{ v.brand or '—' }} {{ v.model or '' }}</td>
+            <td>{{ v.insurance_expiry or '—' }}</td>
+            <td>
+              {% if alerts %}
+                {% for alert in alerts %}
+                  <span class="badge {{ 'bg-danger' if alert.level == 'danger' else 'bg-warning text-dark' }}">{{ alert.icon }} {{ alert.message }}</span><br>
+                {% endfor %}
+              {% else %}
+                <span class="badge bg-success">✅ En règle</span>
+              {% endif %}
+            </td>
+            <td><a href="{{ url_for('vehicle_detail', plate=v.plate) }}" class="btn btn-sm btn-outline-primary">Voir</a></td>
+          </tr>
+        {% else %}
+          <tr><td colspan="6" class="text-center text-muted">Aucun véhicule enregistré.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="text-center mt-4">
+    <a href="/dashboard" class="btn btn-outline-primary">⬅ Retour au tableau de bord</a>
+  </div>
+{% endblock %}

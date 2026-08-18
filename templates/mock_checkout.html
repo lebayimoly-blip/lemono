@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulateur de paiement (bac à sable)</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1b1f27;
+      font-family: 'Segoe UI', sans-serif;
+      padding: 20px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 420px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+    .sandbox-banner {
+      background: repeating-linear-gradient(45deg, #FFD700, #FFD700 10px, #222 10px, #222 20px);
+      color: #fff;
+      text-align: center;
+      font-weight: bold;
+      font-size: 0.8em;
+      padding: 6px;
+    }
+    .header {
+      padding: 20px;
+      text-align: center;
+      background: #f0f2f5;
+    }
+    .amount { font-size: 1.8em; font-weight: bold; color: #228B22; }
+    .body { padding: 20px; }
+    .method-choice {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .method-choice label {
+      flex: 1;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      padding: 14px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+    .method-choice input { display: none; }
+    .method-choice input:checked + label {
+      border-color: #228B22;
+      background: #f0fff2;
+    }
+    .method-choice i { display: block; font-size: 1.6em; margin-bottom: 6px; color: #1E90FF; }
+    .btn { width: 100%; padding: 12px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 8px; }
+    .btn-success { background: #228B22; color: #fff; }
+    .btn-fail { background: #fff; color: #c0392b; border: 1px solid #c0392b; }
+    .note { font-size: 0.75em; color: #999; text-align: center; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="sandbox-banner">⚠️ MODE BAC À SABLE — AUCUNE TRANSACTION RÉELLE</div>
+    <div class="header">
+      <div>Amende PV #{{ v.id }} — {{ v.infraction_type.label }}</div>
+      <div class="amount">{{ payment.amount|fcfa }}</div>
+    </div>
+    <div class="body">
+      <form method="POST">
+        <div class="method-choice">
+          <input type="radio" name="method" id="mm" value="mobile_money" checked>
+          <label for="mm"><i class="fas fa-mobile-alt"></i>Mobile Money</label>
+          <input type="radio" name="method" id="cb" value="carte">
+          <label for="cb"><i class="fas fa-credit-card"></i>Carte</label>
+        </div>
+        <button type="submit" name="outcome" value="success" class="btn btn-success">✅ Simuler un paiement réussi</button>
+        <button type="submit" name="outcome" value="fail" class="btn btn-fail">❌ Simuler un échec</button>
+      </form>
+      <div class="note">
+        Ce simulateur remplace la page de paiement CinetPay tant qu'aucun compte marchand
+        n'est configuré (variable PAYMENT_PROVIDER=cinetpay + clés API).
+      </div>
+    </div>
+  </div>
+</body>
+</html>

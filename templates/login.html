@@ -15,7 +15,16 @@
   <!-- Styles personnalisés -->
   <style>
     body {
-      background-color: #228B22;
+      background-color: #0b1f1a;
+      background-image:
+        radial-gradient(ellipse 900px 700px at 8% -10%, rgba(34, 139, 34, 0.55), transparent 60%),
+        radial-gradient(ellipse 800px 650px at 108% 10%, rgba(30, 144, 255, 0.45), transparent 60%),
+        radial-gradient(ellipse 700px 500px at 50% 115%, rgba(255, 215, 0, 0.16), transparent 60%),
+        linear-gradient(160deg, #0a1a15 0%, #0d2438 100%);
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      min-height: 100vh;
       font-family: 'Segoe UI', sans-serif;
       margin: 0;
       text-align: center;
@@ -113,7 +122,8 @@
       <input type="text" name="username" placeholder="Nom d'utilisateur" required>
       <input type="password" name="password" placeholder="Mot de passe" required>
       <div class="text-center mt-4">
-  <button type="submit">Se connecter</button>
+        <button type="submit">Se connecter</button>
+      </div>
     </form>
 
     {% if error %}

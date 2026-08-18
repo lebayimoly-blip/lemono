@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Messagerie interne</title>
+
+  <!-- Styles externes -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #228B22;
+      margin-bottom: 20px;
+    }
+
+    .chat-container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      height: 80vh;
+    }
+
+    .chat-box {
+      flex: 1;
+      overflow-y: auto;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 10px;
+      background: #fafafa;
+    }
+
+    .message {
+      border-bottom: 1px solid #eee;
+      padding: 8px 0;
+    }
+
+    .message strong {
+      color: #1E90FF;
+    }
+
+    .message small {
+      color: #888;
+      margin-left: 8px;
+    }
+
+    #chat-form {
+      display: flex;
+      margin-top: 15px;
+    }
+
+    #message-input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    #chat-form button {
+      margin-left: 10px;
+      padding: 10px 20px;
+      background: #228B22;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    #chat-form button:hover {
+      background: #1a6d1a;
+    }
+
+    #load-more {
+      text-align: center;
+      margin: 10px 0;
+      cursor: pointer;
+      color: #1E90FF;
+      font-weight: bold;
+    }
+
+    #loading-indicator {
+      text-align: center;
+      color: #888;
+      font-style: italic;
+      display: none;
+    }
+
+    .back-dashboard {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .back-dashboard a {
+      text-decoration: none;
+      color: #228B22;
+      font-weight: bold;
+    }
+
+    .back-dashboard a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>💬 Messagerie interne</h1>
+
+  <div class="chat-container">
+    <div id="load-more">⬆️ Charger plus de messages</div>
+    <div id="loading-indicator">⏳ Chargement...</div>
+    <div class="chat-box" id="chat-box">
+      {% for msg in messages %}
+        <div class="message">
+          <strong>{{ msg.username }}</strong>
+          <small>{{ msg.timestamp }}</small>
+          <p>{{ msg.content }}</p>
+        </div>
+      {% endfor %}
+    </div>
+
+    <form id="chat-form">
+      <input type="text" id="message-input" placeholder="Écrire un message..." required>
+      <button type="submit">Envoyer</button>
+    </form>
+
+    <div class="back-dashboard">
+      <a href="/dashboard" style="color:green;">⬅️ Retour au tableau de bord</a>
+    </div>
+  </div>
+
+  <!-- SocketIO -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js"></script>
+  <script>
+    const socket = io();
+    let offset = {{ messages|length }}; // nombre de messages déjà chargés
+
+    // Échappement HTML : les messages sont du texte saisi par les utilisateurs,
+    // jamais du HTML de confiance — on ne les insère qu'après échappement.
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str == null ? '' : String(str);
+      return div.innerHTML;
+    }
+
+    function renderMessage(msg) {
+      return `
+        <div class="message">
+          <strong>${escapeHtml(msg.username)}</strong>
+          <small>${escapeHtml(msg.timestamp)}</small>
+          <p>${escapeHtml(msg.content)}</p>
+        </div>
+      `;
+    }
+
+    // Envoi d’un message
+    document.getElementById('chat-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const content = document.getElementById('message-input').value;
+      socket.emit('send_message', { content: content });
+      document.getElementById('message-input').value = '';
+    });
+
+    // Réception d’un message en temps réel
+    socket.on('receive_message', function(data) {
+      const chatBox = document.getElementById('chat-box');
+      chatBox.innerHTML += renderMessage(data);
+      chatBox.scrollTop = chatBox.scrollHeight; // auto-scroll vers le bas
+    });
+
+    // Charger plus de messages (pagination)
+    document.getElementById('load-more').addEventListener('click', async function() {
+      document.getElementById('loading-indicator').style.display = 'block';
+      const response = await fetch(`/chat/messages?offset=${offset}`);
+      const data = await response.json();
+      const chatBox = document.getElementById('chat-box');
+      let newContent = '';
+      data.forEach(msg => {
+        newContent = renderMessage(msg) + newContent;
+      });
+      chatBox.innerHTML = newContent + chatBox.innerHTML;
+      offset += data.length;
+      document.getElementById('loading-indicator').style.display = 'none';
+    });
+  </script>
+</body>
+</html>

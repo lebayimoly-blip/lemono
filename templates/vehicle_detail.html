@@ -9,6 +9,18 @@
     <p class="text-success fw-bold">{{ message }}</p>
   {% endif %}
 
+  {% if alerts %}
+    <div class="mb-4">
+      {% for alert in alerts %}
+        <div class="alert {{ 'alert-danger' if alert.level == 'danger' else 'alert-warning' }} fw-bold">
+          {{ alert.icon }} {{ alert.message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert alert-success fw-bold mb-4">✅ Aucune alerte — véhicule en règle.</div>
+  {% endif %}
+
   {% if vehicle.photo %}
     <img src="{{ url_for('static', filename='uploads/' ~ vehicle.photo) }}" alt="Photo du véhicule" class="img-fluid mb-3" style="max-width:300px;">
   {% else %}

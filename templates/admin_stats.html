@@ -4,7 +4,82 @@
 
 {% block content %}
   <h1 class="mb-4">📊 Statistiques administratives</h1>
-  <p class="fs-5">Nombre total de véhicules enregistrés : <strong>{{ total_vehicles }}</strong></p>
+
+  <!-- Formulaire de sélection de période -->
+  <form method="get" action="/admin/stats" class="row g-3 mb-4">
+    <div class="col-md-4">
+      <label for="start_date" class="form-label">Date début</label>
+      <input type="date" id="start_date" name="start_date" class="form-control" value="{{ start_date }}">
+    </div>
+    <div class="col-md-4">
+      <label for="end_date" class="form-label">Date fin</label>
+      <input type="date" id="end_date" name="end_date" class="form-control" value="{{ end_date }}">
+    </div>
+    <div class="col-md-4 d-flex align-items-end">
+      <button type="submit" class="btn btn-primary w-100">Filtrer</button>
+    </div>
+  </form>
+
+  <!-- Widgets -->
+  <div class="row text-center">
+    <div class="col-md-4 mb-3">
+      <div class="card bg-primary text-white shadow">
+        <div class="card-body">
+          <h5 class="card-title">Véhicules</h5>
+          <p class="display-6">{{ total_vehicles }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <div class="card bg-danger text-white shadow">
+        <div class="card-body">
+          <h5 class="card-title">Incidents</h5>
+          <p class="display-6">{{ total_incidents }}</p>
+          <small>Période : {{ start_date }} → {{ end_date }}</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <div class="card bg-success text-white shadow">
+        <div class="card-body">
+          <h5 class="card-title">Utilisateurs</h5>
+          <p class="display-6">{{ total_users }}</p>
+          <small>Admins : {{ total_admins }} | Agents : {{ total_agents }}</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row text-center">
+    <div class="col-md-4 mb-3">
+      <div class="card bg-danger text-white shadow">
+        <div class="card-body">
+          <h5 class="card-title">🔴 Véhicules volés (non résolus)</h5>
+          <p class="display-6">{{ stolen_count }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <div class="card bg-warning shadow">
+        <div class="card-body">
+          <h5 class="card-title">⚠️ Assurances expirées</h5>
+          <p class="display-6">{{ expired_insurance }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <div class="card bg-info text-white shadow">
+        <div class="card-body">
+          <h5 class="card-title">⏳ Expirant sous 30j</h5>
+          <p class="display-6">{{ expiring_soon }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div class="text-center mt-4">
     <a href="/dashboard" class="btn btn-outline-primary">⬅ Retour au tableau de bord</a>

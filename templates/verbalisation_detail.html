@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}PV #{{ v.id }}{% endblock %}
+
+{% block content %}
+  <h1 class="mb-4" style="color:#FFFFFF;">🚓 Procès-verbal #{{ v.id }}</h1>
+
+  <div class="bg-white p-4 rounded shadow-sm mb-4" style="max-width:650px;margin:auto;">
+    <p>
+      <strong>Statut :</strong>
+      {% if v.status == 'payée' %}
+        <span class="badge bg-success">✅ Payée</span>
+      {% elif v.status == 'annulée' %}
+        <span class="badge bg-secondary">Annulée</span>
+      {% else %}
+        <span class="badge bg-danger">Impayée</span>
+      {% endif %}
+    </p>
+    <p><strong>Plaque :</strong> {{ v.plate_input }}{% if not v.vehicle_plate %} <span class="text-muted">(véhicule non enregistré)</span>{% endif %}</p>
+    <p><strong>Infraction :</strong> {{ v.infraction_type.label }}</p>
+    <p><strong>Montant :</strong> {{ v.amount|fcfa }}</p>
+    {% if v.driver_name %}<p><strong>Conducteur :</strong> {{ v.driver_name }}</p>{% endif %}
+    {% if v.driver_id_number %}<p><strong>Pièce d'identité :</strong> {{ v.driver_id_number }}</p>{% endif %}
+    {% if v.location %}<p><strong>Lieu :</strong> {{ v.location }}</p>{% endif %}
+    {% if v.notes %}<p><strong>Observations :</strong> {{ v.notes }}</p>{% endif %}
+    <p><strong>Émis le :</strong> {{ v.timestamp }} {% if v.agent_username %}par {{ v.agent_username }}{% endif %}</p>
+    {% if v.paid_at %}<p><strong>Payée le :</strong> {{ v.paid_at }}</p>{% endif %}
+  </div>
+
+  <div class="bg-white p-4 rounded shadow-sm mb-4" style="max-width:650px;margin:auto;">
+    <h3 class="mb-3">🔗 Lien de paiement pour le conducteur</h3>
+    <p class="text-muted small">Ce lien permet au conducteur de payer l'amende par Mobile Money ou carte, sans avoir besoin de se connecter à l'application.</p>
+    <div class="input-group mb-2">
+      <input type="text" id="payment-link" class="form-control" value="{{ payment_url }}" readonly>
+      <button class="btn btn-outline-primary" type="button" onclick="navigator.clipboard.writeText(document.getElementById('payment-link').value)">Copier</button>
+    </div>
+    <a href="{{ payment_url }}" target="_blank" class="btn btn-primary">Ouvrir la page de paiement</a>
+    {% if v.status == 'payée' %}
+      <a href="/pv/{{ v.public_token }}/recu" class="btn btn-success">📄 Télécharger le reçu</a>
+    {% endif %}
+  </div>
+
+  <div class="text-center mt-4">
+    <a href="/verbalisation" class="btn btn-outline-primary">📋 Voir tous les PV</a>
+    <a href="/dashboard" class="btn btn-outline-primary">⬅ Retour au tableau de bord</a>
+  </div>
+{% endblock %}

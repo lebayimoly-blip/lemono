@@ -4,7 +4,7 @@
 OUVRIR ENVIRRONEMEBT VIRTUEL
 python -m venv venv
 venv\Scripts\activate
-
+python -m pip install -r requirements.txt
 Voir la limite d'utilisateurs instantanés : gcloud run services describe vehicle-app --platform=managed --region=europe-west1
 
 git init

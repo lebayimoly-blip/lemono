@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}Procès-verbaux{% endblock %}
+
+{% block content %}
+  <h1 class="mb-4" style="color:#FFFFFF;">🚓 Procès-verbaux ({{ verbalisations|length }})</h1>
+
+  <div class="text-center mb-3">
+    <a href="/verbalisation" class="btn btn-sm {{ 'btn-primary' if not status_filter else 'btn-outline-primary' }}">Tous</a>
+    <a href="/verbalisation?status=impayée" class="btn btn-sm {{ 'btn-primary' if status_filter == 'impayée' else 'btn-outline-primary' }}">Impayées</a>
+    <a href="/verbalisation?status=payée" class="btn btn-sm {{ 'btn-primary' if status_filter == 'payée' else 'btn-outline-primary' }}">Payées</a>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-striped bg-white rounded">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Plaque</th>
+          <th>Infraction</th>
+          <th>Montant</th>
+          <th>Statut</th>
+          <th>Émis le</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for v in verbalisations %}
+          <tr>
+            <td>{{ v.id }}</td>
+            <td><strong>{{ v.plate_input }}</strong></td>
+            <td>{{ v.infraction_type.label }}</td>
+            <td>{{ v.amount|fcfa }}</td>
+            <td>
+              {% if v.status == 'payée' %}
+                <span class="badge bg-success">Payée</span>
+              {% elif v.status == 'annulée' %}
+                <span class="badge bg-secondary">Annulée</span>
+              {% else %}
+                <span class="badge bg-danger">Impayée</span>
+              {% endif %}
+            </td>
+            <td>{{ v.timestamp }}</td>
+            <td><a href="/verbalisation/{{ v.id }}" class="btn btn-sm btn-outline-primary">Voir</a></td>
+          </tr>
+        {% else %}
+          <tr><td colspan="7" class="text-center text-muted">Aucun PV enregistré.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="text-center mt-4">
+    <a href="/verbalisation/new" class="btn btn-primary">➕ Émettre un PV</a>
+    <a href="/dashboard" class="btn btn-outline-primary">⬅ Retour au tableau de bord</a>
+  </div>
+{% endblock %}

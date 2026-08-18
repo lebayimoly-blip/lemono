@@ -45,6 +45,11 @@
       </div>
 
       <div class="mb-3">
+        <label for="history" class="form-label">Historique :</label>
+        <textarea id="history" name="history" class="form-control" rows="4">{{ vehicle.history }}</textarea>
+      </div>
+
+      <div class="mb-3">
         <label for="photo" class="form-label">📸 Nouvelle photo du véhicule :</label>
         <input type="file" id="photo" name="photo" class="form-control">
       </div>
@@ -60,10 +65,4 @@
       <a href="/search" class="btn btn-outline-primary">🔙 Retour à la recherche</a>
     </div>
   </div>
-
-<div class="mb-3">
-  <label for="history" class="form-label">Historique :</label>
-  <textarea id="history" name="history" class="form-control" rows="4">{{ vehicle.history }}</textarea>
-</div>
-
 {% endblock %}

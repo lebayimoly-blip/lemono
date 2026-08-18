@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paiement d'amende — PV #{{ v.id }}</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #0b1f1a;
+      background-image:
+        radial-gradient(ellipse 900px 700px at 8% -10%, rgba(34, 139, 34, 0.55), transparent 60%),
+        radial-gradient(ellipse 800px 650px at 108% 10%, rgba(30, 144, 255, 0.45), transparent 60%),
+        radial-gradient(ellipse 700px 500px at 50% 115%, rgba(255, 215, 0, 0.16), transparent 60%),
+        linear-gradient(160deg, #0a1a15 0%, #0d2438 100%);
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      font-family: 'Segoe UI', sans-serif;
+      padding: 20px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      max-width: 460px;
+      width: 100%;
+      overflow: hidden;
+    }
+    .card-header {
+      background: linear-gradient(135deg, #228B22, #1caa4a);
+      color: #fff;
+      padding: 24px;
+      text-align: center;
+    }
+    .card-header .status-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.85em;
+      font-weight: bold;
+    }
+    .status-unpaid { background: #ffe5e5; color: #c0392b; }
+    .status-paid { background: #e5ffe9; color: #1a7a32; }
+    .card-body { padding: 24px; color: #222; }
+    .amount {
+      text-align: center;
+      font-size: 2.2em;
+      font-weight: bold;
+      color: #228B22;
+      margin: 10px 0 20px;
+    }
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+      font-size: 0.92em;
+    }
+    .detail-row span:first-child { color: #777; }
+    .pay-btn {
+      display: block;
+      width: 100%;
+      margin-top: 24px;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #FFD700, #FFB700);
+      color: #1a1a1a;
+      font-weight: bold;
+      font-size: 1.05em;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .pay-btn:hover { transform: translateY(-2px); }
+    .methods {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 14px;
+      color: #888;
+      font-size: 1.6em;
+    }
+    .error-box {
+      background: #ffe5e5;
+      color: #c0392b;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-top: 16px;
+      font-size: 0.9em;
+    }
+    .receipt-btn {
+      display: block;
+      text-align: center;
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #228B22;
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .footer-note {
+      text-align: center;
+      font-size: 0.75em;
+      color: #aaa;
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="card-header">
+      <div style="font-size:1.3em;font-weight:bold;">🚓 Avis d'infraction routière</div>
+      <div>PV #{{ v.id }}</div>
+      {% if v.status == 'payée' %}
+        <span class="status-badge status-paid">✅ PAYÉE</span>
+      {% else %}
+        <span class="status-badge status-unpaid">⚠️ IMPAYÉE</span>
+      {% endif %}
+    </div>
+    <div class="card-body">
+      <div class="amount">{{ v.amount|fcfa }}</div>
+
+      <div class="detail-row"><span>Infraction</span><span>{{ v.infraction_type.label }}</span></div>
+      <div class="detail-row"><span>Plaque</span><span>{{ v.plate_input }}</span></div>
+      {% if v.driver_name %}<div class="detail-row"><span>Conducteur</span><span>{{ v.driver_name }}</span></div>{% endif %}
+      {% if v.location %}<div class="detail-row"><span>Lieu</span><span>{{ v.location }}</span></div>{% endif %}
+      <div class="detail-row"><span>Date</span><span>{{ v.timestamp }}</span></div>
+
+      {% if error %}
+        <div class="error-box">⚠️ {{ error }}</div>
+      {% endif %}
+
+      {% if v.status == 'payée' %}
+        <a href="/pv/{{ v.public_token }}/recu" class="receipt-btn">📄 Télécharger le reçu de paiement</a>
+      {% else %}
+        <form method="POST" action="/pv/{{ v.public_token }}/initier">
+          <button type="submit" class="pay-btn">Payer maintenant</button>
+        </form>
+        <div class="methods">
+          <i class="fas fa-mobile-alt" title="Mobile Money"></i>
+          <i class="fas fa-credit-card" title="Carte bancaire"></i>
+        </div>
+      {% endif %}
+
+      <div class="footer-note">Paiement sécurisé — Mobile Money (Airtel Money, Moov Money) et carte bancaire.</div>
+    </div>
+  </div>
+</body>
+</html>

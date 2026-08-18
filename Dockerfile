@@ -17,5 +17,6 @@ RUN pip install --upgrade pip && \
 ENV PORT=8080
 EXPOSE 8080
 
-# Lancer l'app Flask via gunicorn
-CMD ["gunicorn", "-b", ":8080", "app:app"]
+# Lancer l'app Flask via gunicorn avec un worker eventlet (requis par Flask-SocketIO
+# pour supporter les connexions websocket de la messagerie interne)
+CMD ["gunicorn", "-b", ":8080", "--worker-class", "eventlet", "-w", "1", "app:app"]

@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}Verbaliser{% endblock %}
+
+{% block content %}
+  <h1 class="mb-4" style="color:#FFFFFF;">🚓 Émettre un procès-verbal</h1>
+
+  {% if error %}
+    <p class="text-danger fw-bold text-center">{{ error }}</p>
+  {% endif %}
+
+  {% if not types %}
+    <div class="alert alert-warning" style="max-width:600px;margin:auto;">
+      ⚠️ Aucun type d'infraction actif n'est configuré.
+      {% if session['role'] == 'admin' %}
+        <a href="/infractions/types">Configurer le barème</a>.
+      {% else %}
+        Demande à un administrateur de configurer le barème des infractions.
+      {% endif %}
+    </div>
+  {% else %}
+    <form method="POST" class="bg-white p-4 rounded shadow-sm" style="max-width:600px;margin:auto;">
+      <div class="mb-3">
+        <label class="form-label">Plaque d'immatriculation *</label>
+        <input type="text" name="plate" class="form-control" required placeholder="ex: AZ240AA">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Type d'infraction *</label>
+        <select name="infraction_type_id" class="form-select" required>
+          <option value="" disabled selected>-- Choisir --</option>
+          {% for t in types %}
+            <option value="{{ t.id }}">{{ t.label }} — {{ t.amount|fcfa }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Nom du conducteur</label>
+        <input type="text" name="driver_name" class="form-control">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">N° pièce d'identité / permis</label>
+        <input type="text" name="driver_id_number" class="form-control">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Lieu du contrôle</label>
+        <input type="text" name="location" class="form-control" placeholder="ex: Carrefour Nzeng-Ayong, Libreville">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Observations</label>
+        <textarea name="notes" class="form-control" rows="3"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">Émettre le PV</button>
+    </form>
+  {% endif %}
+
+  <div class="text-center mt-4">
+    <a href="/dashboard" class="btn btn-outline-primary">⬅ Retour au tableau de bord</a>
+  </div>
+{% endblock %}

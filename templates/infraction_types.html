@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block title %}Barème des infractions{% endblock %}
+
+{% block content %}
+  <h1 class="mb-4" style="color:#FFFFFF;">📋 Barème des infractions</h1>
+
+  {% if message %}
+    <p class="text-success fw-bold">{{ message }}</p>
+  {% endif %}
+
+  <div class="table-responsive mb-5">
+    <table class="table table-striped bg-white rounded">
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Libellé</th>
+          <th>Montant</th>
+          <th>Actif</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in types %}
+          <tr>
+            <td>{{ t.code or '—' }}</td>
+            <td>{{ t.label }}</td>
+            <td>{{ t.amount|fcfa }}</td>
+            <td>{% if t.active %}<span class="badge bg-success">Oui</span>{% else %}<span class="badge bg-secondary">Non</span>{% endif %}</td>
+            <td>
+              <a href="#" class="btn btn-sm btn-outline-primary edit-type"
+                 data-id="{{ t.id }}" data-code="{{ t.code or '' }}" data-label="{{ t.label }}"
+                 data-amount="{{ t.amount }}" data-description="{{ t.description or '' }}"
+                 data-active="{{ '1' if t.active else '' }}">✏️ Modifier</a>
+              <a href="/infractions/types/delete/{{ t.id }}" class="btn btn-sm btn-outline-danger"
+                 onclick="return confirm('Supprimer ce type d\'infraction ?');">🗑️</a>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="5" class="text-center text-muted">Aucun type d'infraction configuré. Ajoute-en un ci-dessous.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="bg-white p-4 rounded shadow-sm" style="max-width:600px;">
+    <h3 id="form-title" class="mb-3">➕ Ajouter un type d'infraction</h3>
+    <form method="POST">
+      <input type="hidden" name="type_id" id="type_id">
+      <div class="mb-3">
+        <label class="form-label">Code (optionnel)</label>
+        <input type="text" name="code" id="code" class="form-control" placeholder="ex: STAT-01">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Libellé *</label>
+        <input type="text" name="label" id="label" class="form-control" required placeholder="ex: Stationnement interdit">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Montant (FCFA) *</label>
+        <input type="number" name="amount" id="amount" class="form-control" required min="0" step="1">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Description (optionnel)</label>
+        <textarea name="description" id="description" class="form-control" rows="2"></textarea>
+      </div>
+      <div class="mb-3 form-check">
+        <input type="checkbox" name="active" id="active" class="form-check-input" checked>
+        <label class="form-check-label" for="active">Actif (disponible lors de l'émission d'un PV)</label>
+      </div>
+      <button type="submit" class="btn btn-primary">Enregistrer</button>
+      <button type="button" id="cancel-edit" class="btn btn-outline-secondary" style="display:none;">Annuler la modification</button>
+    </form>
+  </div>
+
+  <div class="text-center mt-4">
+    <a href="/dashboard" class="btn btn-outline-primary">⬅ Retour au tableau de bord</a>
+  </div>
+
+  <script>
+    document.querySelectorAll('.edit-type').forEach(function(btn) {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.getElementById('form-title').textContent = "✏️ Modifier le type d'infraction";
+        document.getElementById('type_id').value = btn.dataset.id;
+        document.getElementById('code').value = btn.dataset.code;
+        document.getElementById('label').value = btn.dataset.label;
+        document.getElementById('amount').value = btn.dataset.amount;
+        document.getElementById('description').value = btn.dataset.description;
+        document.getElementById('active').checked = btn.dataset.active === '1';
+        document.getElementById('cancel-edit').style.display = 'inline-block';
+        window.scrollTo({ top: document.getElementById('form-title').offsetTop - 20, behavior: 'smooth' });
+      });
+    });
+    document.getElementById('cancel-edit').addEventListener('click', function() {
+      document.getElementById('form-title').textContent = "➕ Ajouter un type d'infraction";
+      document.querySelector('form').reset();
+      document.getElementById('type_id').value = '';
+      this.style.display = 'none';
+    });
+  </script>
+{% endblock %}

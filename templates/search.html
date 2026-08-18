@@ -18,42 +18,59 @@
 
     <div class="results mt-4">
       {% if result %}
-        <h2>✅ Véhicule trouvé :</h2>
-        <p><strong>Plaque :</strong> {{ result['plate'] }}</p>
-        <p><strong>Propriétaire :</strong> {{ result['owner'] }}</p>
-        <p><strong>Marque :</strong> {{ result['brand'] }}</p>
-        <p><strong>Modèle :</strong> {{ result['model'] }}</p>
-        <p><strong>Date d’assurance :</strong> {{ result['insurance_expiry'] }}</p>
-        <p><strong>Date de première immatriculation :</strong> {{ result['first_registration'] }}</p>
-
-        {% if result['photo'] %}
-          <img src="{{ url_for('static', filename='uploads/' ~ result['photo']) }}" alt="Photo du véhicule" class="img-fluid mt-3">
+        {% set alerts = vehicle_alerts(result) %}
+        {% if alerts %}
+          <div class="mb-3">
+            {% for alert in alerts %}
+              <div class="alert {{ 'alert-danger' if alert.level == 'danger' else 'alert-warning' }} fw-bold">
+                {{ alert.icon }} {{ alert.message }}
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="alert alert-success fw-bold">✅ Aucune alerte — véhicule en règle.</div>
         {% endif %}
 
-        <h2 class="mt-4">✅ Résultat trouvé :</h2>
-        <p>
-          <a href="{{ url_for('vehicle_detail', plate=result['plate']) }}">
-            🔍 Voir les détails du véhicule {{ result['plate'] }}
+        <h2>Véhicule trouvé :</h2>
+        <p><strong>Plaque :</strong> {{ result.plate }}</p>
+        <p><strong>Propriétaire :</strong> {{ result.owner }}</p>
+        <p><strong>Marque :</strong> {{ result.brand }}</p>
+        <p><strong>Modèle :</strong> {{ result.model }}</p>
+        <p><strong>Date d’assurance :</strong> {{ result.insurance_expiry }}</p>
+        <p><strong>Date de première immatriculation :</strong> {{ result.first_registration }}</p>
+
+        {% if result.photo %}
+          <img src="{{ url_for('static', filename='uploads/' ~ result.photo) }}" alt="Photo du véhicule" class="img-fluid mt-3">
+        {% endif %}
+
+        <p class="mt-4">
+          <a href="{{ url_for('vehicle_detail', plate=result.plate) }}">
+            🔍 Voir la fiche complète de {{ result.plate }}
           </a>
         </p>
       {% endif %}
 
       {% if results %}
-        <h2 class="mt-5">Résultats :</h2>
-        <ul>
+        <h2 class="mt-5">Résultats ({{ results|length }}) :</h2>
+        <ul class="list-unstyled">
           {% for v in results %}
-            <li>
-              <strong>{{ v['plate'] }}</strong> — {{ v['owner'] }} — {{ v['insurance_expiry'] }}<br>
-              <a href="/vehicle/{{ v['plate'] }}">📄 Voir</a> |
-              <a href="/edit/{{ v['plate'] }}">✏️ Modifier</a> |
-              <a href="/event/{{ v['plate'] }}">➕ Ajouter événement</a>
+            {% set alerts = vehicle_alerts(v) %}
+            <li class="mb-2 p-2 {{ 'border-start border-danger border-3' if alerts and alerts|selectattr('level','equalto','danger')|list else '' }}">
+              <strong>{{ v.plate }}</strong> — {{ v.owner }} — assurance : {{ v.insurance_expiry }}
+              {% for alert in alerts %}
+                <span class="badge {{ 'bg-danger' if alert.level == 'danger' else 'bg-warning text-dark' }} ms-1">{{ alert.icon }} {{ alert.message }}</span>
+              {% endfor %}
+              <br>
+              <a href="{{ url_for('vehicle_detail', plate=v.plate) }}">📄 Voir la fiche</a>
+              |
+              <a href="{{ url_for('vehicle_detail_modify', plate=v.plate) }}">✏️ Modifier</a>
             </li>
           {% endfor %}
         </ul>
       {% endif %}
 
-      {% if request.method == 'POST' and not result and not results %}
-        <div class="no-result">❌ Aucun résultat, veuillez vérifier vos informations.</div>
+      {% if searched and not result and not results %}
+        <div class="no-result alert alert-secondary">❌ Aucun véhicule trouvé, veuillez vérifier les informations.</div>
       {% endif %}
     </div>
   </div>

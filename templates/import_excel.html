@@ -1,106 +1,50 @@
-<!DOCTYPE html>
-<html lang="fr">    
-<head>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Importer des véhicules</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-  <style>
-    body {
-      background-color: #228B22;
-      font-family: 'Segoe UI', sans-serif;
-      color: #FFD700;
-      text-align: center;
-      padding: 30px;
-    }
+{% extends 'base.html' %}
 
-    form {
-      background-color: white;
-      padding: 20px;
-      border-radius: 10px;
-      border: 2px solid #1E90FF;
-      color: #228B22;
-      max-width: 400px;
-      margin: 0 auto;
-    }
+{% block title %}Importer des véhicules{% endblock %}
 
-    input[type="file"] {
-      margin: 10px auto;
-      padding: 10px;
-      width: 90%;
-      max-width: 300px;
-      border-radius: 5px;
-      border: 1px solid #1E90FF;
-    }
+{% block content %}
+  <h1 class="mb-4 text-center">📥 Importer des véhicules via Excel</h1>
 
-    button {
-      background-color: #1E90FF;
-      color: white;
-      padding: 12px 20px;
-      border: none;
-      border-radius: 5px;
-      font-weight: bold;
-      cursor: pointer;
-    }
+  <div class="bg-white p-4 rounded shadow-sm border border-primary-light" style="max-width: 480px; margin: auto;">
+    <p class="text-center mb-3">
+      <a href="{{ url_for('static', filename='modele_vehicules.xlsx') }}" download>
+        📄 Télécharger le modèle Excel
+      </a>
+    </p>
 
-    .message {
-      margin-top: 20px;
-      font-weight: bold;
-      color: red;
-    }
-  </style>
-</head>
-<body>
-<p>
-  📄 <a href="{{ url_for('static', filename='modele_vehicules.xlsx') }}" download style="color:#FFD700; font-weight:bold;">
-    Télécharger le modèle Excel
-  </a>
-</p>
+    <form method="post" enctype="multipart/form-data">
+      <input type="file" name="excel_file" accept=".xlsx" class="form-control mb-3" required>
+      <button type="submit" class="btn btn-primary w-100">Importer</button>
+    </form>
 
-  <h1>📥 Importer des véhicules via Excel</h1>
+    {% if message %}
+      <div class="alert {{ 'alert-success' if message.startswith('✅') else 'alert-warning' }} text-center mt-3 mb-0">{{ message }}</div>
+    {% endif %}
 
-  <form method="post" enctype="multipart/form-data">
-    <input type="file" name="excel_file" accept=".xlsx" required>
-    <button type="submit">Importer</button>
-  </form>
+    {% if format_errors %}
+      <div class="alert alert-danger mt-3 mb-0">
+        <p class="fw-bold mb-1">🚫 Erreurs de format :</p>
+        <ul class="mb-0">
+          {% for err in format_errors %}
+            <li>{{ err }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
 
-  {% if message %}
-    <div class="message">{{ message }}</div>
-  {% endif %}
-
-{% if duplicates %}
-  <div class="message">
-    <p>🚫 Doublons détectés :</p>
-    <ul>
-      {% for plate in duplicates %}
-        <li>{{ plate }}</li>
-      {% endfor %}
-    </ul>
+    {% if duplicates %}
+      <div class="alert alert-warning mt-3 mb-0">
+        <p class="fw-bold mb-1">🚫 Doublons détectés (non importés) :</p>
+        <ul class="mb-0">
+          {% for plate in duplicates %}
+            <li>{{ plate }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
   </div>
-{% endif %}
 
-{% if format_errors %}
-  <div class="message">
-    <p>🚫 Erreurs de format :</p>
-    <ul>
-      {% for err in format_errors %}
-        <li>{{ err }}</li>
-      {% endfor %}
-    </ul>
-  </div>
-{% endif %}
-
-{% if duplicates %}
-  <div class="message">
-    <p>🚫 Doublons détectés :</p>
-    <ul>
-      {% for plate in duplicates %}
-        <li>{{ plate }}</li>
-      {% endfor %}
-    </ul>
-  </div>
-{% endif %}
-</body>
- <div class="text-center mt-4">
+  <div class="text-center mt-4">
     <a href="/dashboard" class="btn btn-outline-primary">⬅ Retour au tableau de bord</a>
   </div>
-</html>
+{% endblock %}

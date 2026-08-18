@@ -1,139 +1,54 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gestion des utilisateurs</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-  <style>
-    :root {
-      --primary-light: #1E90FF;
-      --primary-dark: #187bcd;
-    }
+{% extends 'base.html' %}
 
-    body {
-      font-family: 'Segoe UI', sans-serif;
-      margin: 0;
-      padding: 20px;
-      background-color: #f0f8ff;
-      color: #333;
-    }
+{% block title %}Gestion des utilisateurs{% endblock %}
 
-    h1, h2 {
-      color: var(--primary-light);
-      text-align: center;
-    }
+{% block content %}
+  <h1 class="mb-1 text-center">👑 Gestion des utilisateurs</h1>
+  <p class="text-center text-white-50 mb-4">Connecté en tant que {{ session['admin'] }}</p>
 
-    .container {
-      max-width: 900px;
-      margin: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 20px;
-      background-color: white;
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    th, td {
-      padding: 10px;
-      border: 1px solid #ccc;
-      text-align: left;
-      vertical-align: top;
-    }
-
-    form.user-form {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    input, select {
-      padding: 8px;
-      width: 100%;
-      box-sizing: border-box;
-      border: 1px solid #ccc;
-      border-radius: 4px;
-    }
-
-    button {
-      padding: 10px;
-      background-color: var(--primary-light);
-      color: white;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: bold;
-      transition: background-color 0.3s ease;
-    }
-
-    button:hover {
-      background-color: var(--primary-dark);
-    }
-
-    .delete-link {
-      display: inline-block;
-      margin-top: 10px;
-      color: #d9534f;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    .delete-link:hover {
-      text-decoration: underline;
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <h1>👑 Super utilisateur : {{ session['admin'] }}</h1>
-    <h2>📋 Liste des utilisateurs</h2>
-
-    <table>
+  <div class="table-responsive bg-white rounded shadow-sm p-3">
+    <table class="table table-striped align-middle mb-0">
       <thead>
         <tr>
           <th>ID</th>
           <th>Nom</th>
           <th>Email</th>
           <th>Rôle</th>
-          <th>Action</th>
+          <th style="min-width:220px;">Nouveau mot de passe</th>
+          <th></th>
         </tr>
       </thead>
       <tbody>
         {% for user in users %}
         <tr>
-          <td>{{ user['id'] }}</td>
-          <td>
-            <form method="POST" class="user-form">
-              <input type="hidden" name="user_id" value="{{ user['id'] }}">
-              <input type="text" name="username" value="{{ user['username'] }}" required>
-          </td>
-          <td>
-              <input type="email" name="email" value="{{ user['email'] }}">
-          </td>
-          <td>
-              <select name="role">
+          <form method="POST">
+            <input type="hidden" name="user_id" value="{{ user['id'] }}">
+            <td>{{ user['id'] }}</td>
+            <td><input type="text" name="username" value="{{ user['username'] }}" class="form-control form-control-sm" required></td>
+            <td><input type="email" name="email" value="{{ user['email'] }}" class="form-control form-control-sm"></td>
+            <td>
+              <select name="role" class="form-select form-select-sm">
                 <option value="admin" {% if user['role'] == 'admin' %}selected{% endif %}>Admin</option>
                 <option value="agent" {% if user['role'] == 'agent' %}selected{% endif %}>Agent</option>
                 <option value="lecteur" {% if user['role'] == 'lecteur' %}selected{% endif %}>Lecteur</option>
               </select>
-          </td>
-          <td>
-              <input type="text" name="password" placeholder="Nouveau mot de passe">
-              <button type="submit">💾 Modifier</button>
-              <a href="/admin/users/delete/{{ user['id'] }}" class="delete-link" onclick="return confirm('Supprimer cet utilisateur ?')">🗑️ Supprimer</a>
-            </form>
-          </td>
+            </td>
+            <td><input type="password" name="password" placeholder="Laisser vide pour ne pas changer" class="form-control form-control-sm" autocomplete="new-password"></td>
+            <td class="text-nowrap">
+              <button type="submit" class="btn btn-sm btn-primary">💾</button>
+          </form>
+              <a href="/admin/users/delete/{{ user['id'] }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Supprimer cet utilisateur ?')">🗑️</a>
+            </td>
         </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center text-muted py-3">Aucun utilisateur.</td></tr>
         {% endfor %}
       </tbody>
     </table>
   </div>
-</body>
+
   <div class="text-center mt-4">
+    <a href="/admin/add_user" class="btn btn-primary">➕ Ajouter un utilisateur</a>
     <a href="/dashboard" class="btn btn-outline-primary">⬅ Retour au tableau de bord</a>
   </div>
-</html>
+{% endblock %}
